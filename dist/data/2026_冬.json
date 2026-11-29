@@ -1511,7 +1511,7 @@
       },
       "episodes": {
         "total_episodes": 51,
-        "aired_episodes": 42,
+        "aired_episodes": 43,
         "airing_status": "airing",
         "episode_count_status": "planned",
         "fetch_state": "ok",
@@ -1519,11 +1519,11 @@
           "https://bgm.tv/subject/611077",
           "https://bgm.tv/subject/611077/ep"
         ],
-        "checked_at": "2026-11-28T08:25:20.278033+08:00",
-        "attempted_at": "2026-11-28T08:25:20.278033+08:00",
+        "checked_at": "2026-11-30T07:02:09.209802+08:00",
+        "attempted_at": "2026-11-30T07:02:09.209802+08:00",
         "end_date": null,
-        "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
-        "source_kind": "bangumi_api"
+        "note": "Bangumi 頁面備援（bangumi.tv）；依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
+        "source_kind": "bangumi_html"
       },
       "story_source": {
         "provider": "bangumi",
@@ -1765,10 +1765,10 @@
           "https://bgm.tv/subject/534674",
           "https://bgm.tv/subject/534674/ep"
         ],
-        "checked_at": "2026-10-13T20:57:51.954016+08:00",
-        "attempted_at": "2026-10-13T20:57:51.954016+08:00",
+        "checked_at": "2026-11-30T07:02:09.209802+08:00",
+        "attempted_at": "2026-11-30T07:02:09.209802+08:00",
         "end_date": "2026-03-29",
-        "note": "Bangumi 頁面備援（bangumi.tv）；依日本首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
+        "note": "Bangumi 頁面備援（bangumi.tv）；依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_html"
       }
     },
@@ -2034,7 +2034,7 @@
       }
     }
   ],
-  "generated_at": "2026-11-28T08:25:20.278033+08:00",
+  "generated_at": "2026-11-30T07:02:09.209802+08:00",
   "source_url": "https://acgsecrets.hk/bangumi/202601/",
   "quality": {
     "source_count": 65,
