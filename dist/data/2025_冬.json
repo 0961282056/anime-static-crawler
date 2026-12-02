@@ -192,15 +192,15 @@
         "aired_episodes": 12,
         "airing_status": "unknown",
         "episode_count_status": "planned",
-        "fetch_state": "ok",
+        "fetch_state": "stale",
         "source_urls": [
           "https://bgm.tv/subject/484952",
           "https://bgm.tv/subject/484952/ep"
         ],
         "checked_at": "2026-11-03T07:50:07.807834+08:00",
-        "attempted_at": "2026-11-03T07:50:07.807834+08:00",
+        "attempted_at": "2026-12-02T22:21:58.404588+08:00",
         "end_date": null,
-        "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
+        "note": "更新未成功，保留上次確認資料。",
         "source_kind": "bangumi_api"
       }
     },
@@ -395,15 +395,15 @@
         "aired_episodes": 12,
         "airing_status": "unknown",
         "episode_count_status": "planned",
-        "fetch_state": "ok",
+        "fetch_state": "stale",
         "source_urls": [
           "https://bgm.tv/subject/501033",
           "https://bgm.tv/subject/501033/ep"
         ],
         "checked_at": "2026-11-03T07:50:07.807834+08:00",
-        "attempted_at": "2026-11-03T07:50:07.807834+08:00",
+        "attempted_at": "2026-12-02T22:21:58.404588+08:00",
         "end_date": null,
-        "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
+        "note": "更新未成功，保留上次確認資料。",
         "source_kind": "bangumi_api"
       }
     },
@@ -540,15 +540,15 @@
         "aired_episodes": 12,
         "airing_status": "finished",
         "episode_count_status": "confirmed",
-        "fetch_state": "ok",
+        "fetch_state": "stale",
         "source_urls": [
           "https://bgm.tv/subject/488177",
           "https://bgm.tv/subject/488177/ep"
         ],
         "checked_at": "2026-10-17T17:51:50.932832+08:00",
-        "attempted_at": "2026-10-17T17:51:50.932832+08:00",
+        "attempted_at": "2026-12-02T22:21:58.404588+08:00",
         "end_date": "2025-04-02",
-        "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
+        "note": "更新未成功，保留上次確認資料。",
         "source_kind": "bangumi_api"
       }
     },
@@ -1929,7 +1929,7 @@
       }
     }
   ],
-  "generated_at": "2026-12-01T15:35:18.549538+08:00",
+  "generated_at": "2026-12-02T22:21:58.404588+08:00",
   "source_url": "https://acgsecrets.hk/bangumi/202501/",
   "quality": {
     "source_count": 65,
