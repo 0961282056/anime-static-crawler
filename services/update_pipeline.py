@@ -20,7 +20,11 @@ from services.atomic_io import atomic_write_json
 from services.cache_repository import CacheRepository
 from services.diagnostics import redact
 from services.display_name_reviews import reviewed_display_rename
-from services.episode_metadata import EpisodeEnricher, refresh_repository_episodes
+from services.episode_metadata import (
+    BangumiClient,
+    EpisodeEnricher,
+    refresh_repository_episodes,
+)
 from services.errors import (
     ConfigurationError,
     DataContractError,
@@ -291,7 +295,7 @@ def run_update_pipeline(
                 "original_name": key[2],
                 "subject_id": key[3],
                 "provider": "bangumi",
-                "code": "request_time_budget_exhausted",
+                "code": enricher.deferred[key],
             }
             for key in sorted(enricher.deferred, key=repr)
         ]
@@ -305,6 +309,11 @@ def run_update_pipeline(
         metadata_failures=len(failed_metadata),
         metadata_deferred=len(deferred),
         metadata_issues=[*failed_metadata.values(), *deferred],
+        bangumi_endpoint_stops=(
+            enricher.client.endpoint_stops
+            if enricher and isinstance(enricher.client, BangumiClient)
+            else {}
+        ),
         failure_count=failures,
         changed_quarters=sorted(changed),
         metadata_refresh=episode_refresh.refresh_backlog(rows, now),

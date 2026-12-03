@@ -82,6 +82,64 @@ def test_budget_deferral_reports_partial_without_changing_metadata_or_check_time
     assert path.read_bytes() == before
 
 
+def test_closed_bangumi_endpoints_defer_unqueried_work(
+    project_paths, anime_record_factory, monkeypatch
+):
+    repo = DataRepository(project_paths.data_dir, DataQualityPolicy())
+    previous = EpisodeMetadata(
+        aired_episodes=3,
+        airing_status="airing",
+        fetch_state="ok",
+        checked_at=NOW - timedelta(days=2),
+        attempted_at=NOW - timedelta(days=2),
+    )
+    works = [
+        Anime(
+            **anime_record_factory(number),
+            external_ids=ExternalIds(bangumi=100 + number),
+            episodes=previous,
+        )
+        for number in (1, 2)
+    ]
+    path = repo.write_quarter(
+        year="2026",
+        season="秋",
+        records=works,
+        source_url=URL,
+        source_count=2,
+        parse_failure_count=0,
+    ).path
+    session = Mock()
+    session.headers = {}
+    session.get.side_effect = [Mock(status_code=429), Mock(status_code=503)]
+    client = BangumiClient(session=session, interval_seconds=0)
+    result = metadata_only_pipeline(
+        project_paths, repo, EpisodeEnricher(client), monkeypatch
+    )
+    report = json.loads(
+        (project_paths.root / "audit-output/update-pipeline.json").read_text()
+    )
+    assert result["partial_failures"] == 2 and report["status"] == "partial"
+    assert report["metadata_failures"] == report["metadata_deferred"] == 1
+    assert report["bangumi_endpoint_stops"] == {
+        "api": {"code": "provider_http_error", "http_status": 429},
+        "html": {"code": "provider_http_error", "http_status": 503},
+    }
+    assert [
+        (item["card_id"], item["kind"], item["code"])
+        for item in report["metadata_issues"]
+    ] == [
+        (works[0].bangumi_id, "failed", "metadata_unavailable"),
+        (works[1].bangumi_id, "deferred", "provider_endpoints_unavailable"),
+    ]
+    assert session.get.call_count == 2
+    failed, deferred = repo.load_path(path).anime_list
+    assert failed.episodes.fetch_state == "stale"
+    assert failed.episodes.attempted_at == NOW
+    assert failed.episodes.checked_at == previous.checked_at
+    assert deferred == works[1]
+
+
 def test_official_failure_report_identifies_source_and_status_without_exception_text(
     project_paths, anime_record_factory, monkeypatch, caplog
 ):

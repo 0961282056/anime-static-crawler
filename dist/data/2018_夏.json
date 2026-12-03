@@ -971,15 +971,15 @@
         "aired_episodes": 12,
         "airing_status": "finished",
         "episode_count_status": "confirmed",
-        "fetch_state": "stale",
+        "fetch_state": "ok",
         "source_urls": [
           "https://bgm.tv/subject/225843",
           "https://bgm.tv/subject/225843/ep"
         ],
-        "checked_at": "2026-10-17T17:30:40.442721+08:00",
-        "attempted_at": "2026-12-02T22:21:58.404588+08:00",
+        "checked_at": "2026-12-03T13:33:12.773934+08:00",
+        "attempted_at": "2026-12-03T13:33:12.773934+08:00",
         "end_date": "2018-09-20",
-        "note": "更新未成功，保留上次確認資料。",
+        "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
       }
     },
@@ -1231,15 +1231,15 @@
         "aired_episodes": 12,
         "airing_status": "finished",
         "episode_count_status": "confirmed",
-        "fetch_state": "stale",
+        "fetch_state": "ok",
         "source_urls": [
           "https://bgm.tv/subject/91205",
           "https://bgm.tv/subject/91205/ep"
         ],
-        "checked_at": "2026-10-17T17:30:49.799349+08:00",
-        "attempted_at": "2026-12-02T22:21:58.404588+08:00",
+        "checked_at": "2026-12-03T13:33:12.773934+08:00",
+        "attempted_at": "2026-12-03T13:33:12.773934+08:00",
         "end_date": "2018-09-28",
-        "note": "更新未成功，保留上次確認資料。",
+        "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
       },
       "story_source": {
@@ -1433,17 +1433,16 @@
         "aired_episodes": 76,
         "airing_status": "finished",
         "episode_count_status": "confirmed",
-        "fetch_state": "stale",
+        "fetch_state": "ok",
         "source_urls": [
           "https://bgm.tv/subject/227240",
           "https://bgm.tv/subject/227240/ep"
         ],
-        "checked_at": "2026-10-14T05:03:54+08:00",
-        "attempted_at": "2026-12-02T22:21:58.404588+08:00",
+        "checked_at": "2026-12-03T13:33:12.773934+08:00",
+        "attempted_at": "2026-12-03T13:33:12.773934+08:00",
         "end_date": "2019-06-29",
-        "note": "更新未成功，保留上次確認資料。",
-        "source_kind": "bangumi_archive",
-        "source_snapshot_date": "2026-10-14"
+        "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
+        "source_kind": "bangumi_api"
       },
       "story_source": {
         "provider": "bangumi",
@@ -1954,7 +1953,7 @@
       }
     }
   ],
-  "generated_at": "2026-12-02T22:21:58.404588+08:00",
+  "generated_at": "2026-12-03T13:33:12.773934+08:00",
   "source_url": "https://acgsecrets.hk/bangumi/201807/",
   "quality": {
     "source_count": 58,
