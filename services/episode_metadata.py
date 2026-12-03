@@ -39,6 +39,10 @@ class RequestBudgetExceeded(Exception):
     """Leave remaining records unchanged and resume on the next run."""
 
 
+class ProviderRefreshDeferred(Exception):
+    """Both Bangumi endpoints stopped before this identity could be queried."""
+
+
 def _date(value: object) -> date | None:
     if not isinstance(value, str):
         return None
@@ -362,6 +366,7 @@ class BangumiClient:
         self.next_request = 0.0
         self.unavailable = False
         self.pages_unavailable = False
+        self.endpoint_stops: dict[str, dict] = {}
         self.deadline = time.monotonic() + time_budget_seconds
         self.subjects: dict[int, dict] = {}
 
@@ -379,6 +384,7 @@ class BangumiClient:
         params: dict[str, object] | None = None,
         payload: dict[str, Any] | None = None,
     ) -> Any:
+        endpoint = "html" if html else "api"
         circuit = "pages_unavailable" if html else "unavailable"
         if getattr(self, circuit):
             raise MetadataUnavailable("Provider unavailable for this run")
@@ -411,6 +417,10 @@ class BangumiClient:
             )
             if response.status_code == 429 or response.status_code >= 500:
                 setattr(self, circuit, True)
+                self.endpoint_stops[endpoint] = {
+                    "code": "provider_http_error",
+                    "http_status": response.status_code,
+                }
             if response.status_code != 200:
                 raise MetadataUnavailable(
                     f"Bangumi returned HTTP {response.status_code}"
@@ -426,6 +436,11 @@ class BangumiClient:
             return data
         except requests.RequestException as exc:
             setattr(self, circuit, True)
+            self.endpoint_stops[endpoint] = {
+                "code": "provider_timeout"
+                if isinstance(exc, requests.Timeout)
+                else "provider_transport_error"
+            }
             raise MetadataUnavailable("Bangumi network request failed") from exc
         except ValueError as exc:
             raise MetadataUnavailable("Bangumi response is not valid JSON") from exc
@@ -435,6 +450,8 @@ class BangumiClient:
                 response.close()
 
     def fetch(self, anime: Anime, now: datetime) -> EpisodeMetadata:
+        if self.unavailable and self.pages_unavailable:
+            raise ProviderRefreshDeferred
         try:
             return self._fetch_api(anime, now)
         except MetadataUnavailable:
@@ -522,7 +539,7 @@ class EpisodeEnricher:
         self.retry_failed = retry_failed
         self.official_client = official_client
         self.quarters: dict[episode_refresh.Identity, episode_refresh.Quarter] = {}
-        self.deferred: set[tuple[str, str, str | None, int | None]] = set()
+        self.deferred: dict[episode_refresh.Identity, str] = {}
         self.failures: dict[episode_refresh.Identity, dict] = {}
         self.snapshots: dict[
             tuple[str, str, str | None, int | None], EpisodeMetadata | None
@@ -617,12 +634,15 @@ class EpisodeEnricher:
         if key not in self.snapshots:
             try:
                 self.snapshots[key] = self.client.fetch(anime, now)
-                self.deferred.discard(key)
+                self.deferred.pop(key, None)
             except RequestBudgetExceeded:
-                self.deferred.add(key)
+                self.deferred[key] = "request_time_budget_exhausted"
+                return anime
+            except ProviderRefreshDeferred:
+                self.deferred[key] = "provider_endpoints_unavailable"
                 return anime
             except MetadataUnavailable as exc:
-                self.deferred.discard(key)
+                self.deferred.pop(key, None)
                 self.failures[key] = {
                     "provider": "bangumi",
                     "code": "metadata_unavailable",
@@ -767,12 +787,13 @@ def refresh_repository_episodes(
         [
             item
             for item in groups[True]
-            if episode_refresh.identity(item[3]) in enricher.deferred
+            if enricher.deferred.get(episode_refresh.identity(item[3]))
+            == "request_time_budget_exhausted"
         ]
     )
     if enricher.deferred:
         logger.warning(
-            "Episode request/time budget exhausted: %s identities deferred; "
+            "Episode refresh: %s identities deferred; "
             "their values and verification times were retained",
             len(enricher.deferred),
         )

@@ -12,6 +12,7 @@ from services.episode_metadata import (
     BangumiClient,
     EpisodeEnricher,
     MetadataUnavailable,
+    ProviderRefreshDeferred,
     RequestBudgetExceeded,
     parse_episode_metadata,
 )
@@ -192,10 +193,16 @@ def test_page_failure_retains_previous_snapshot(response, anime_record_factory):
 def test_page_failure_stops_subsequent_network_requests(anime_record_factory):
     session = FakeSession([requests.Timeout(), HTMLResponse("unavailable", 503)])
     client = BangumiClient(session=session, interval_seconds=0)
-    for _ in range(2):
-        with pytest.raises(MetadataUnavailable):
-            client.fetch(anime(anime_record_factory), NOW)
+    record = anime(anime_record_factory)
+    with pytest.raises(MetadataUnavailable):
+        client.fetch(record, NOW)
+    with pytest.raises(ProviderRefreshDeferred):
+        client.fetch(record, NOW)
     assert len(session.calls) == 2
+    assert client.endpoint_stops == {
+        "api": {"code": "provider_timeout"},
+        "html": {"code": "provider_http_error", "http_status": 503},
+    }
 
 
 def test_fallback_does_not_bypass_budget_or_title_validation(
