@@ -3243,5 +3243,21 @@
       "https://api.bgm.tv/v0/subjects/576533"
     ],
     "scope_note": "僅核對此精確動畫條目的正篇。未公告總數維持未知。"
+  },
+  {
+    "card_id": "anime-2348",
+    "anime_name": "ONE PUNCH MAN 一拳超人 第3季 第2季度",
+    "source_original_name": "ワンパンマン SEASON 3 第2クール",
+    "subject_id": 618527,
+    "subject_name": "ワンパンマン 第3期 第2クール",
+    "first_air_date": "2027-01-09",
+    "reviewed_on": "2026-12-03",
+    "basis": "2027 冬季度卡片明示條目 618527。SEASON 3 與第3期指同一季，兩邊均明列第2クール。Bangumi 目前記載 2027-01-09 首播，正篇目錄為連續 37 至 49 話。",
+    "source_urls": [
+      "https://acgsecrets.hk/bangumi/202701/",
+      "https://api.bgm.tv/v0/subjects/618527",
+      "https://bgm.tv/subject/618527/ep"
+    ],
+    "scope_note": "僅採第三季第二季度的 13 筆正篇計畫，排除第一部分；預定不作為已播紀錄。"
   }
 ]
