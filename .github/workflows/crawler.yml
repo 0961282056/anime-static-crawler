@@ -30,6 +30,9 @@ jobs:
       record_count: ${{ steps.crawl.outputs.record_count }}
       parse_failures: ${{ steps.crawl.outputs.parse_failures }}
       partial_failures: ${{ steps.crawl.outputs.partial_failures }}
+      metadata_failures: ${{ steps.crawl.outputs.metadata_failures }}
+      metadata_deferred: ${{ steps.crawl.outputs.metadata_deferred }}
+      metadata_retained: ${{ steps.crawl.outputs.metadata_retained }}
       failure_code: ${{ steps.failure-summary.outputs.failure_code }}
       failure_stage: ${{ steps.failure-summary.outputs.failure_stage }}
     env:
@@ -401,6 +404,9 @@ jobs:
           RECORD_COUNT: ${{ needs.crawl-and-prepare.outputs.record_count }}
           PARSE_FAILURES: ${{ needs.crawl-and-prepare.outputs.parse_failures }}
           PARTIAL_FAILURES: ${{ needs.crawl-and-prepare.outputs.partial_failures }}
+          METADATA_FAILURES: ${{ needs.crawl-and-prepare.outputs.metadata_failures }}
+          METADATA_DEFERRED: ${{ needs.crawl-and-prepare.outputs.metadata_deferred }}
+          METADATA_RETAINED: ${{ needs.crawl-and-prepare.outputs.metadata_retained }}
           FAILURE_CODE: ${{ needs.crawl-and-prepare.outputs.failure_code || needs.publish-data-pr.outputs.failure_code }}
           FAILURE_STAGE: ${{ needs.crawl-and-prepare.outputs.failure_stage || needs.publish-data-pr.outputs.failure_stage }}
           PR_URL: ${{ needs.publish-data-pr.outputs.pr_url }}

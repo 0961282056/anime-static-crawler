@@ -530,3 +530,79 @@ def test_retired_audit_keeps_identity_conflicts_and_snapshot_reviews(
         "identity_conflict",
         "snapshot_due",
     }
+
+
+def test_weekly_audit_reports_prior_official_failure_as_retained(
+    tmp_path, monkeypatch, anime
+):
+    import manage
+
+    repository = DataRepository(tmp_path / "dist" / "data", DataQualityPolicy())
+    checked_at, attempted_at = NOW - timedelta(days=10), NOW - timedelta(days=1)
+    stale = anime.model_copy(
+        update={
+            "episodes": anime.episodes.model_copy(
+                update={
+                    "fetch_state": "stale",
+                    "checked_at": checked_at,
+                    "attempted_at": attempted_at,
+                }
+            ),
+        }
+    )
+    save(repository, stale)
+    monkeypatch.setattr(
+        "services.source_audit.reviewed_source",
+        lambda _: {"official_adapter": "nhk", "mode": "snapshot"},
+    )
+    source = SimpleNamespace(
+        fetch_quarter_html=lambda *_: (
+            "https://acgsecrets.hk/bangumi/202401/",
+            card(stale),
+        )
+    )
+    report = run_source_audit(repository.data_dir, now=NOW, source_client=source)
+    assert report["errors"] == []
+    assert report["summary"]["retained_source_issues"] == 1
+    issue = report["retained_source_issues"][0]
+    assert issue["card_id"] == stale.bangumi_id
+    assert issue["observations"][0]["last_attempt_at"] == attempted_at.isoformat()
+    assert issue["observations"][0]["last_verified_at"] == checked_at.isoformat()
+
+    output = tmp_path / "audit"
+    monkeypatch.setattr("services.source_audit.run_source_audit", lambda *_: report)
+    monkeypatch.setattr(
+        manage.ProjectPaths,
+        "from_environment",
+        lambda: SimpleNamespace(
+            data_dir=repository.data_dir, output_dir=repository.data_dir.parent
+        ),
+    )
+    monkeypatch.setenv("SOURCE_AUDIT_OUTPUT", str(output))
+    manage.execute_command("source-audit")
+    assert "沿用舊資料，本次未重查" in output.joinpath("source-audit.md").read_text(
+        encoding="utf-8"
+    )
+
+
+def test_weekly_budget_defers_unattempted_quarter(tmp_path, monkeypatch, anime):
+    repository = DataRepository(tmp_path / "data", DataQualityPolicy())
+    save(repository, anime)
+    clock = iter((0, 600))
+    monkeypatch.setattr(
+        "services.source_audit.time", SimpleNamespace(monotonic=lambda: next(clock))
+    )
+
+    def unexpected_fetch(*_):
+        pytest.fail("A deferred quarter must not reach the source")
+
+    report = run_source_audit(
+        repository.data_dir,
+        now=NOW,
+        source_client=SimpleNamespace(fetch_quarter_html=unexpected_fetch),
+    )
+    assert report["errors"] == []
+    assert report["summary"]["deferred"] == 1
+    assert report["quarters"][0]["attempted_at"] is None
+    assert report["deferred"][0]["reason"] == "request_time_budget_exhausted"
+    assert "本次延期，尚未查詢" in write_audit_report(report, tmp_path / "audit")

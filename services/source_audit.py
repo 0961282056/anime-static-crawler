@@ -211,6 +211,8 @@ def run_source_audit(
         "quarters": [],
         "identities": [],
         "errors": [],
+        "deferred": [],
+        "retained_source_issues": [],
         "limitations": [
             "Only locally recorded quarters are checked; new unknown quarters are not discovered.",
             "AniList API verification is retired and not attempted; explicit links remain recorded without independent API verification.",
@@ -230,27 +232,41 @@ def run_source_audit(
             "attempted_at": None,
             "checked_at": None,
             "result": "error",
+            "source_url": dataset.source_url,
         }
-        try:
-            if time.monotonic() - source_started >= 600:
-                raise SourceFetchError("Quarter audit time budget exhausted")
-            year, season = quarter.split("_")
-            item["attempted_at"] = now.isoformat()
-            url, document = source_client.fetch_quarter_html(year, season)
-            comparison, cards = audit_quarter(dataset, document)
-            source_cards = {card.bangumi_id: card for card in cards}
-            item.update(
-                comparison,
-                source_url=url,
-                document_sha256=hashlib.sha256(document.encode()).hexdigest(),
-                checked_at=now.isoformat(),
-                result="difference" if comparison["differences"] else "matched",
+        if time.monotonic() - source_started >= 600:
+            item.update(result="deferred", error="request_time_budget_exhausted")
+            report["deferred"].append(
+                {
+                    "quarter": quarter,
+                    "source_url": item["source_url"],
+                    "reason": item["error"],
+                }
             )
-        except (SourceFetchError, ItemParseError, ValueError) as exc:
-            item["error"] = type(exc).__name__
-            report["errors"].append(
-                {"stage": "quarter", "quarter": quarter, "reason": type(exc).__name__}
-            )
+        else:
+            try:
+                year, season = quarter.split("_")
+                item["attempted_at"] = now.isoformat()
+                url, document = source_client.fetch_quarter_html(year, season)
+                comparison, cards = audit_quarter(dataset, document)
+                source_cards = {card.bangumi_id: card for card in cards}
+                item.update(
+                    comparison,
+                    source_url=url,
+                    document_sha256=hashlib.sha256(document.encode()).hexdigest(),
+                    checked_at=now.isoformat(),
+                    result="difference" if comparison["differences"] else "matched",
+                )
+            except (SourceFetchError, ItemParseError, ValueError) as exc:
+                item["error"] = type(exc).__name__
+                report["errors"].append(
+                    {
+                        "stage": "quarter",
+                        "quarter": quarter,
+                        "source_url": item["source_url"],
+                        "reason": item["error"],
+                    }
+                )
         report["quarters"].append(item)
         logger.info("Quarter source audit: %s %s", quarter, item["result"])
         for anime in dataset.anime_list:
@@ -278,7 +294,7 @@ def run_source_audit(
             ) == (anime.bangumi_id, anime.anime_name, anime.original_name)
             unavailable_reason = (
                 "source_fetch_or_parse_failed"
-                if item["result"] == "error"
+                if item["result"] in {"error", "deferred"}
                 else "source_card_absent"
                 if candidate is None
                 else "source_identity_changed"
@@ -314,21 +330,36 @@ def run_source_audit(
     )
     for group in grouped.values():
         anime = group["copies"][0]
-        if (
-            (review := reviewed_source(anime))
-            and review.get("official_adapter")
-            and any(
-                copy.episodes and copy.episodes.fetch_state != "ok"
-                for copy in group["copies"]
-            )
-        ):
-            report["errors"].append(
-                {
-                    "stage": "official_catalogue",
-                    "reason": "verification_failed_prior_evidence_retained",
-                    "card_id": anime.bangumi_id,
-                }
-            )
+        if (review := reviewed_source(anime)) and review.get("official_adapter"):
+            retained = [
+                (quarter, copy.episodes)
+                for quarter, copy in zip(
+                    group["quarters"], group["copies"], strict=True
+                )
+                if copy.episodes and copy.episodes.fetch_state != "ok"
+            ]
+            if retained:
+                report["retained_source_issues"].append(
+                    {
+                        "stage": "official_catalogue",
+                        "reason": "verification_failed_prior_evidence_retained",
+                        "card_id": anime.bangumi_id,
+                        "anime_name": anime.anime_name,
+                        "observations": [
+                            {
+                                "quarter": quarter,
+                                "source_urls": info.source_urls,
+                                "last_verified_at": info.checked_at.isoformat()
+                                if info.checked_at
+                                else None,
+                                "last_attempt_at": info.attempted_at.isoformat()
+                                if info.attempted_at
+                                else None,
+                            }
+                            for quarter, info in retained
+                        ],
+                    }
+                )
         row = {
             "card_id": anime.bangumi_id,
             "anime_name": anime.anime_name,
@@ -439,6 +470,8 @@ def run_source_audit(
             for row in report["identities"]
         ),
         "errors": len(report["errors"]),
+        "deferred": len(report["deferred"]),
+        "retained_source_issues": len(report["retained_source_issues"]),
     }
     return report
 
@@ -484,13 +517,26 @@ def write_audit_report(report: dict, output: Path) -> str:
                 "AniList 自動 API 核對已依設定停用；本次沒有送出 AniList 請求或完成第二來源查證。既有連結保留，停用不列為來源故障。",
             ]
         )
-    for error in report["errors"]:
-        lines.append(
-            f"- 來源異常：{error['stage']}／{error['reason']}；回應：{json.dumps(error.get('response'), ensure_ascii=False)}"
-        )
 
     def cell(value: Any) -> str:
         return str(value).replace("|", "\\|").replace("\n", " ").replace("<", "&lt;")
+
+    for error in report["errors"]:
+        lines.append(
+            f"- 本次核對失敗｜{error.get('quarter') or error['stage']}｜{error['reason']}｜{error.get('source_url') or '來源未記錄'}"
+        )
+    for item in report.get("deferred", []):
+        lines.append(
+            f"- 本次延期，尚未查詢｜{item['quarter']}｜{item['reason']}｜{item['source_url'] or '來源未記錄'}"
+        )
+    for item in report.get("retained_source_issues", []):
+        for observation in item["observations"]:
+            lines.append(
+                f"- 沿用舊資料，本次未重查｜{cell(item['anime_name'])}（{observation['quarter']}）"
+                f"｜最後成功 {observation['last_verified_at'] or '未記錄'}"
+                f"｜上次嘗試 {observation['last_attempt_at'] or '未記錄'}"
+                f"｜{', '.join(observation['source_urls']) or '來源未記錄'}"
+            )
 
     lines.extend(
         ["", "### 季度收錄差異", "", "| 季度 | 作品 | 差異 |", "|---|---|---|"]

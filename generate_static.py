@@ -49,6 +49,9 @@ class CrawlSummary:
     total_records: int
     parse_failures: int
     partial_failures: int = 0
+    metadata_failures: int = 0
+    metadata_deferred: int = 0
+    metadata_retained: int = 0
 
 
 def configure_runtime() -> None:
@@ -310,6 +313,9 @@ def write_crawl_summary_outputs(summary: CrawlSummary) -> None:
         "record_count": summary.total_records,
         "parse_failures": summary.parse_failures,
         "partial_failures": summary.partial_failures,
+        "metadata_failures": summary.metadata_failures,
+        "metadata_deferred": summary.metadata_deferred,
+        "metadata_retained": summary.metadata_retained,
     }
     with Path(output_path).open("a", encoding="utf-8", newline="\n") as output:
         for name, value in values.items():

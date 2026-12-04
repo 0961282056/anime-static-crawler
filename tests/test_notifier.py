@@ -284,13 +284,35 @@ def test_partial_stage_results_are_not_announced_as_complete_success():
             publish_result="success",
             data_changed=True,
             pr_url="https://github.com/example/repo/pull/1",
-            partial_failures=2,
+            partial_failures=3,
+            metadata_failures=1,
+            metadata_deferred=1,
+            metadata_retained=5,
             run_url="https://github.com/example/repo/actions/runs/123",
         )
     )
     assert result.status == "PARTIAL"
-    assert "部分階段" in result.message
+    assert "本次有 1 項其他階段異常" in result.message
+    assert "本次失敗或衝突 1 部" in result.message
+    assert "本次未查詢、延期 1 部" in result.message
+    assert "沿用上次查證未成功的資料 5 部" in result.message
     assert "PR" in result.message
     assert (
         "https://github.com/example/repo/actions/runs/123#artifacts" in result.message
     )
+
+
+def test_retained_metadata_alone_does_not_fail_daily_run():
+    from services.notifier import WorkflowOutcome, build_workflow_notification
+
+    notification = build_workflow_notification(
+        WorkflowOutcome(
+            crawl_result="success",
+            publish_result="skipped",
+            data_changed=False,
+            metadata_retained=3,
+        )
+    )
+    assert notification.status == "SUCCESS"
+    assert "本次失敗或衝突 0 部" in notification.message
+    assert "沿用上次查證未成功的資料 3 部" in notification.message

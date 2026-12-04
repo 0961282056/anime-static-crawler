@@ -1,4 +1,4 @@
-import {installDatasetFixture} from '../helpers/versioned-data.cjs';
+import {indexRow, installDatasetFixture} from '../helpers/versioned-data.cjs';
 import {expect, test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 
@@ -27,7 +27,7 @@ test('clearing a global search aborts its real fetch and releases pending state 
   const historical = record(9999, 'historical needle');
   const fixture = await installDatasetFixture(page, quarter => ({anime_list: [quarter === '2025_夏' ? historical : current]}));
   const index = fixture.index;
-  index.entries = [{identity: [historical.bangumi_id, historical.anime_name, '', null], story: historical.story, quarters: ['2025_夏']}];
+  index.entries = [indexRow(historical, ['2025_夏'])];
   await page.route('**/search-index.json*', route => route.fulfill({contentType: 'application/json', body: JSON.stringify(index)}));
   let release;
   const failed = [];
@@ -95,7 +95,7 @@ test('large searches show complete totals, expand with the keyboard and filter b
   const records = Array.from({length: 125}, (_, i) => ({...record(9000 + i, `common-${i}`), premiere_date: i >= 120 ? '二' : '一'}));
   const fixture = await installDatasetFixture(page, quarter => ({anime_list: quarter === '2025_夏' ? records : [current]}));
   const index = fixture.index;
-  index.entries = records.map(item => ({identity: [item.bangumi_id, item.anime_name, '', null], story: item.story, quarters: ['2025_夏']}));
+  index.entries = records.map(item => indexRow(item, ['2025_夏']));
   await page.route('**/search-index.json*', route => route.fulfill({contentType: 'application/json', body: JSON.stringify(index)}));
   await page.route('**/data/*.json*', route => route.fulfill({contentType: 'application/json', body: JSON.stringify({anime_list: decodeURIComponent(route.request().url()).includes('2025_夏') ? records : [current]})}));
   await page.goto('/');

@@ -40,9 +40,13 @@ def build_search_index(paths, repository):
                     "identity": identity,
                     "story": unicodedata.normalize("NFKC", anime.story).lower(),
                     "quarters": [path.stem],
+                    "weekday": anime.premiere_date,
+                    "airing_status": anime.episodes.airing_status
+                    if anime.episodes
+                    else "unknown",
                 }
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         **repository.data_inventory(),
         "generated_at": latest.isoformat() if latest else None,
         "entries": list(entries.values()),

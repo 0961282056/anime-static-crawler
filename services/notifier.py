@@ -43,6 +43,9 @@ class WorkflowOutcome:
     failure_code: str = ""
     failure_stage: str = ""
     partial_failures: int = 0
+    metadata_failures: int = 0
+    metadata_deferred: int = 0
+    metadata_retained: int = 0
 
 
 def workflow_outcome_from_environment(
@@ -71,6 +74,9 @@ def workflow_outcome_from_environment(
         record_count=nonnegative_integer("RECORD_COUNT"),
         parse_failures=nonnegative_integer("PARSE_FAILURES"),
         partial_failures=nonnegative_integer("PARTIAL_FAILURES"),
+        metadata_failures=nonnegative_integer("METADATA_FAILURES"),
+        metadata_deferred=nonnegative_integer("METADATA_DEFERRED"),
+        metadata_retained=nonnegative_integer("METADATA_RETAINED"),
         pr_url=environment.get("PR_URL", "").strip(),
         run_url=environment.get("RUN_URL", "").strip(),
         event_name=environment.get("EVENT_NAME", "").strip(),
@@ -123,7 +129,19 @@ def build_workflow_notification(
     partial_success = success and outcome.partial_failures > 0
     if outcome.partial_failures:
         success = False
-        detail += f"\n部分階段保留舊資料／延期 {outcome.partial_failures} 項；已完成的可靠更新仍依PR流程處理。請查看update-stage-report，勿視為所有來源查證成功。"
+        other = (
+            outcome.partial_failures
+            - outcome.metadata_failures
+            - outcome.metadata_deferred
+        )
+        if other > 0:
+            detail += f"\n本次有 {other} 項其他階段異常，已完成的可靠更新仍照常處理。"
+    if outcome.partial_failures or outcome.metadata_retained:
+        detail += (
+            f"\n集數查證｜本次失敗或衝突 {outcome.metadata_failures} 部"
+            f"｜本次未查詢、延期 {outcome.metadata_deferred} 部"
+            f"｜沿用上次查證未成功的資料 {outcome.metadata_retained} 部。"
+        )
         if outcome.run_url:
             detail += f"\n本次執行與報告：{outcome.run_url}#artifacts"
 

@@ -156,10 +156,10 @@ function searchIndexFor(quarters) {
       const identity = [anime.bangumi_id, anime.anime_name, anime.original_name || '', anime.external_ids?.bangumi || null];
       const key = JSON.stringify(identity);
       if (entries.has(key)) entries.get(key).quarters.push(quarter);
-      else entries.set(key, {identity, story: anime.story.normalize('NFKC').toLowerCase(), quarters: [quarter]});
+      else entries.set(key, {identity, story: anime.story.normalize('NFKC').toLowerCase(), quarters: [quarter], weekday: anime.premiere_date || "無首播日期", airing_status: anime.episodes?.airing_status || "unknown"});
     }
   }
-  return {schema_version: 1, data_version: 'aaaaaaaaaaaaaaaa', quarter_versions: Object.fromEntries(Object.entries(quarters).map(([key, data]) => [key, datasetHash(data)])), generated_at: '2026-09-30T00:00:00+08:00', entries: [...entries.values()]};
+  return {schema_version: 2, data_version: 'aaaaaaaaaaaaaaaa', quarter_versions: Object.fromEntries(Object.entries(quarters).map(([key, data]) => [key, datasetHash(data)])), generated_at: '2026-09-30T00:00:00+08:00', entries: [...entries.values()]};
 }
 
 function datasetHash(payload) {
@@ -1564,21 +1564,34 @@ test('share limits reject excess items before loading the renderer or covers', a
   assert.match(alerts.at(-1).text, /分批匯出/);
 });
 
-test('large global results render in batches while filters still see the complete result set', () => {
-  const {app} = createContext();
-  app.rawAnimeList = Array.from({length: 1560}, (_, i) => ({...dataset(`common-${i}`).anime_list[0], premiere_date: i >= 1500 ? '二' : '一'}));
-  app.searchKeyword = 'common';
-  assert.equal(app.filteredAnime.length, 1560);
+test('large global results fetch only the quarters needed for the visible filtered page', async () => {
+  const quarters = Object.fromEntries(['2026_秋', '2025_夏', '2024_冬'].map((quarter, j) => [
+    quarter, {anime_list: Array.from({length: 60}, (_, i) => ({
+      ...dataset(`common-${j}-${i}`).anime_list[0], premiere_date: j === 2 ? '一至五' : '六',
+    }))},
+  ]));
+  const calls = [];
+  const {app} = createContext({fetchImpl: async url => {
+    calls.push(url);
+    if (url.startsWith('search-index')) return responseFor(searchIndexFor(quarters));
+    return responseFor(quarters[url.split('/')[1].split('.json')[0]]);
+  }});
+  app.availableData = {2026: ['秋'], 2025: ['夏'], 2024: ['冬']};
+  app.year = '2026'; app.season = '秋'; app.searchKeyword = 'common';
+  await app.loadData();
+  assert.equal(app.resultCount, 180);
   assert.equal(app.visibleAnime.length, 60);
-  assert.equal(app.hasMoreAnime, true);
-  app.showMoreAnime();
+  assert.equal(calls.length, 2);
+  assert.ok(calls[1].includes('2026_秋'));
+  await app.showMoreAnime();
   assert.equal(app.visibleAnime.length, 120);
-  app.filterDay = '二'; app.saveFilterDay();
-  assert.equal(app.filteredAnime.length, 60);
-  assert.equal(app.visibleAnime.length, 60);
-  assert.equal(app.visibleAnime[0].anime_name, 'common-1500');
+  assert.equal(calls.length, 3);
+  assert.ok(calls[2].includes('2025_夏'));
+  app.filterDay = '二';
+  await app.saveFilterDay();
+  assert.equal(app.resultCount, 60);
+  assert.equal(app.visibleAnime[0].anime_name, 'common-2-0');
   assert.equal(app.hasMoreAnime, false);
-  app.filterDay = '全部'; app.searchKeyword = '';
-  assert.equal(app.visibleAnime.length, 1560);
-  assert.equal(app.hasMoreAnime, false);
+  assert.equal(calls.length, 4);
+  assert.ok(calls[3].includes('2024_冬'));
 });

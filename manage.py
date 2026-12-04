@@ -361,6 +361,10 @@ def execute_command(command: str) -> None:
             raise SourceFetchError(
                 "Source audit incomplete; see saved report for failed sources"
             )
+        if report.get("deferred"):
+            raise SourceFetchError(
+                "Source audit incomplete; request budget deferred unchecked quarters"
+            )
         return
     if command == "quality-evidence":
         from services.quality_evidence import write_quality_evidence

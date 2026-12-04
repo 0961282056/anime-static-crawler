@@ -1,7 +1,7 @@
 import {expect, test} from '@playwright/test';
 import {readFileSync, readdirSync} from 'node:fs';
 import {verifyPublishedPage} from '../../scripts/verify-production-browser.mjs';
-import {installDatasetFixture} from '../helpers/versioned-data.cjs';
+import {indexRow, installDatasetFixture} from '../helpers/versioned-data.cjs';
 
 const expected = 'a'.repeat(40);
 const site = 'http://127.0.0.1:4173/';
@@ -29,10 +29,7 @@ async function installFixture(page, {current, historical, changeRelease = false}
     })});
   });
   const index = fixture.index;
-  index.entries = historical.map(row => ({
-    identity: [row.bangumi_id, row.anime_name, row.original_name || '', row.external_ids?.bangumi || null],
-    story: row.story, quarters: ['2018_冬'],
-  }));
+  index.entries = historical.map(row => indexRow(row, ['2018_冬']));
   await page.route('**/search-index.json*', route => route.fulfill({contentType: 'application/json', body: JSON.stringify(index)}));
   await page.route('**/data/*.json*', route => route.fulfill({contentType: 'application/json', body: JSON.stringify({
     anime_list: decodeURIComponent(new URL(route.request().url()).pathname).endsWith('/2018_冬.json') ? historical : current,

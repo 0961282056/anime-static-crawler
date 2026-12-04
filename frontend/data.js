@@ -155,7 +155,31 @@ const dataMethods = {
         }
     },
 
-    async loadData(shouldRestoreScroll = false, refreshRelease = false) {
+    reloadApplication() {
+        const url = new URL(window.location.href);
+        url.searchParams.set('_reload', Date.now());
+        url.hash = new URLSearchParams({
+            animeSearch: this.searchKeyword, day: this.filterDay, status: this.filterStatus,
+        }).toString();
+        window.location.replace(url.href);
+    },
+
+    restoreReloadedSearch() {
+        const url = new URL(window.location.href || window.location.origin);
+        if (!url.searchParams.has('_reload')) return;
+        const state = new URLSearchParams(url.hash.slice(1));
+        if (!state.has('animeSearch')) return;
+        this.searchKeyword = state.get('animeSearch');
+        const day = state.get('day');
+        const status = state.get('status');
+        if (Object.hasOwn(BROADCAST_DAY_LABELS, day)) this.filterDay = day;
+        if (Object.hasOwn(AIRING_STATUS_LABELS, status)) this.filterStatus = status;
+        url.searchParams.delete('_reload');
+        url.hash = '';
+        window.history.replaceState(window.history.state, '', url);
+    },
+
+    async loadData(shouldRestoreScroll = false, refreshRelease = false, options = {}) {
         if (!this.year || !this.season) return;
 
         const requestId = this._loadRequestId + 1;
@@ -166,45 +190,81 @@ const dataMethods = {
         this._activeLoadAbort = abortLoad;
 
         const searchingAll = this.searchKeyword.trim().length > 0;
-        this.resetVisibleAnime();
+        const {limit = SEARCH_PAGE_SIZE, reuseIndex = false, focusFrom = null} = options;
+        if (limit === SEARCH_PAGE_SIZE) this.visibleCount = limit;
         const cacheKey = searchingAll ? '__all_quarters__' : `${this.year}_${this.season}`;
         const previousCacheKey = this._activeCacheKey;
-        const keepPreviousData = previousCacheKey === cacheKey && this.rawAnimeList.length > 0;
+        const keepPreviousData = previousCacheKey === cacheKey && (this.rawAnimeList.length > 0 || Boolean(this.searchIndex));
         this._activeCacheKey = cacheKey;
         this.writeStorage(this.STORAGE_KEYS.YEAR, this.year);
         this.writeStorage(this.STORAGE_KEYS.SEASON, this.season);
         this.loading = true;
+        this.loadingMore = searchingAll && limit > SEARCH_PAGE_SIZE && keepPreviousData;
         this.loadError = null;
+        this._failedSearchOptions = undefined;
         if (!keepPreviousData) {
             this.rawAnimeList = [];
+            this.searchIndex = null;
+            this._searchIndexError = null;
             this.lastUpdateTime = '';
         }
 
+        let fetchingIndex = false;
         try {
             if (refreshRelease) {
                 const {response, data} = await fetchJsonWithDeadline('release.json?refresh=' + Date.now(), controller.signal, this.FETCH_TIMEOUT_MS);
                 if (!this.isCurrentLoad(requestId) || controller.signal.aborted) return;
-                const quarters = Object.entries(this.availableData).flatMap(([year, seasons]) => seasons.map(season => `${year}_${season}`));
-                if (!response.ok || data?.schema_version !== 1 || !/^[a-f0-9]{16}$/.test(data.data_version) || !data.quarter_versions || Object.keys(data.quarter_versions).length !== quarters.length || quarters.some(key => !/^[a-f0-9]{64}$/.test(data.quarter_versions[key]))) {
+                const versions = Object.entries(data?.quarter_versions || {});
+                if (!response.ok || data?.schema_version !== 1 || !/^[a-f0-9]{16}$/.test(data.data_version) ||
+                    typeof data.build_version !== 'string' || !data.build_version || !versions.length ||
+                    versions.some(([key, hash]) => !/^\d{4}_[冬春夏秋]$/.test(key) || !/^[a-f0-9]{64}$/.test(hash))) {
                     throw createDataError('SEARCH_SCHEMA', '無法取得完整的新版搜尋資料，請稍後重試。', {retryable: false});
                 }
-                if (data.build_version !== this.buildVersion) {
-                    throw createDataError('APP_UPDATED', '網站已有新版，請重新整理頁面後再試。', {retryable: false});
+                const quarters = Object.entries(this.availableData).flatMap(([year, seasons]) => seasons.map(season => `${year}_${season}`));
+                if (data.build_version !== this.buildVersion || versions.length !== quarters.length ||
+                    quarters.some(key => !Object.hasOwn(data.quarter_versions, key))) {
+                    this.reloadApplication();
+                    return;
                 }
                 this.dataVersion = data.data_version;
                 this.quarterVersions = data.quarter_versions;
                 this.dataCache = {};
             }
-            const dataset = searchingAll
-                ? await this.getAllQuarterData(controller.signal)
-                : await this.getDataset(cacheKey, controller.signal);
+            let index = null;
+            let dataset;
+            if (searchingAll) {
+                const usePreviousIndex = reuseIndex && !refreshRelease &&
+                    this.searchIndex?.data_version === this.dataVersion;
+                fetchingIndex = !usePreviousIndex;
+                index = usePreviousIndex
+                    ? this.searchIndex : await this.getDataset('__search_index__', controller.signal);
+                fetchingIndex = false;
+                const matches = this.searchMatches(index).slice(0, limit);
+                const previousCards = reuseIndex && index === this.searchIndex ? this.rawAnimeList : [];
+                const cards = await this.loadSearchCards(matches, controller.signal, previousCards);
+                dataset = {anime_list: cards, generated_at: index.generated_at};
+            } else {
+                dataset = await this.getDataset(cacheKey, controller.signal);
+            }
             if (!this.isCurrentLoad(requestId)) return;
+            if (!reuseIndex || refreshRelease || index !== this.searchIndex) this._searchIndexError = null;
+            this.loadError = this._searchIndexError;
+            this.searchIndex = index;
             this.rawAnimeList = dataset.anime_list;
+            this.visibleCount = limit;
             this.setLastUpdateTime(dataset.generated_at);
+            if (focusFrom !== null) {
+                this.$nextTick(() => {
+                    if (!this.isCurrentLoad(requestId)) return;
+                    document.querySelectorAll('.anime-card .title-copy')[focusFrom]?.focus();
+                });
+            }
         } catch (error) {
             if (!this.isCurrentLoad(requestId) || isAbortError(error, controller.signal)) return;
             const safeError = describeDataError(error, keepPreviousData);
             this.loadError = safeError;
+            if (fetchingIndex && keepPreviousData) this._searchIndexError = safeError;
+            if (searchingAll && reuseIndex) this._failedSearchOptions = options;
             console.error('[資料載入錯誤]', {
                 code: safeError.code,
                 status: error && error.status ? error.status : null,
@@ -213,13 +273,14 @@ const dataMethods = {
         } finally {
             if (!this.isCurrentLoad(requestId)) return;
             this.loading = false;
+            this.loadingMore = false;
             if (this._activeLoadAbort === abortLoad) this._activeLoadAbort = null;
-            this.scheduleScroll(requestId, shouldRestoreScroll);
+            if (!reuseIndex) this.scheduleScroll(requestId, shouldRestoreScroll);
         }
     },
 
     retryLoad() {
         if (this.loading) return;
-        return this.loadData(false, ['SEARCH_SCHEMA', 'SEARCH_VERSION'].includes(this.loadError?.code));
+        return this.loadData(false, ['SEARCH_SCHEMA', 'SEARCH_VERSION'].includes(this.loadError?.code), this._failedSearchOptions);
     }
 };

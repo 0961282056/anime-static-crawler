@@ -1,5 +1,5 @@
 import {expect, test} from '@playwright/test';
-import {fixtureRelease, installDatasetFixture} from '../helpers/versioned-data.cjs';
+import {fixtureRelease, indexRow, installDatasetFixture} from '../helpers/versioned-data.cjs';
 
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
 const record = (id, name, story = name) => ({
@@ -7,10 +7,7 @@ const record = (id, name, story = name) => ({
   premiere_date: '一', premiere_time: '20:00',
   anime_image_url: `https://res.cloudinary.com/demo/image/upload/v1/anime_covers/${'a'.repeat(64)}`,
 });
-const entries = (records, quarter) => records.map(row => ({
-  identity: [row.bangumi_id, row.anime_name, row.original_name, null],
-  story: row.story, quarters: [quarter],
-}));
+const entries = (records, quarter) => records.map(row => indexRow(row, [quarter]));
 
 test.beforeEach(async ({page}) => {
   await page.clock.setFixedTime(new Date('2026-10-23T12:00:00Z'));
@@ -98,4 +95,47 @@ test('offline retained search results remain pageable and filterable with the ke
   await expect(page.locator('.anime-card')).toHaveCount(5);
   await expect(page.locator('.anime-title').first()).toHaveText('common-120');
   await expect(page.getByRole('alert')).toContainText('NETWORK');
+});
+
+test('one retry after a new quarter restores the active search and its filters', async ({page}) => {
+  const current = record(9900, '目前季度');
+  const future = {...record(9901, '新增季度作品', 'needle'), premiere_date: '一至五'};
+  const after = await installDatasetFixture(page, {
+    '2026_秋': {anime_list: [current]}, '2027_冬': {anime_list: [future]},
+  });
+  after.index.entries = entries([future], '2027_冬');
+  const oldQuarters = Object.fromEntries(Object.entries(after.release.quarter_versions).filter(([quarter]) => quarter !== '2027_冬'));
+  const oldYears = Object.fromEntries(Object.keys(oldQuarters).map(quarter => [quarter.slice(0, 4), []]));
+  for (const quarter of Object.keys(oldQuarters)) oldYears[quarter.slice(0, 4)].push(quarter.slice(-1));
+  const escape = data => JSON.stringify(data).replaceAll('"', '&quot;');
+  let published = false;
+  let homes = 0;
+  await page.route(/^http:\/\/127\.0\.0\.1:4173\/(?:\?.*)?$/, async route => {
+    homes++;
+    if (published) return route.fallback();
+    const response = await route.fetch();
+    const body = (await response.text())
+      .replace(/data-quarter-versions="[^"]+"/, `data-quarter-versions="${escape(oldQuarters)}"`)
+      .replace(/data-available-data="[^"]+"/, `data-available-data="${escape(oldYears)}"`)
+      .replace(/data-data-version="[^"]+"/, `data-data-version="${'a'.repeat(16)}"`);
+    return route.fulfill({response, body});
+  });
+  await page.route('**/search-index.json*', route => route.fulfill({json: after.index}));
+  await page.goto('/');
+  await expect(page.locator('.anime-title')).toHaveText('目前季度');
+  await page.getByLabel('每週放送').selectOption('二');
+  await page.getByLabel('播出狀態', {exact: true}).selectOption('unknown');
+  published = true;
+  const search = page.getByLabel('關鍵字搜尋');
+  await search.fill('needle');
+  await expect(page.getByRole('alert')).toContainText('SEARCH_SCHEMA');
+  await page.getByRole('button', {name: '重新載入'}).click();
+  await expect(page.locator('.anime-title')).toHaveText('新增季度作品');
+  await expect(search).toHaveValue('needle');
+  await expect(page.getByLabel('每週放送')).toHaveValue('二');
+  await expect(page.getByLabel('播出狀態', {exact: true})).toHaveValue('unknown');
+  await expect(page.getByRole('alert')).toBeHidden();
+  expect(new URL(page.url()).search).toBe('');
+  expect(new URL(page.url()).hash).toBe('');
+  expect(homes).toBe(2);
 });
