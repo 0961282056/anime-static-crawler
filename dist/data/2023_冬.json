@@ -1302,8 +1302,8 @@
           "https://bgm.tv/subject/348699",
           "https://bgm.tv/subject/348699/ep"
         ],
-        "checked_at": "2026-10-17T17:43:43.637202+08:00",
-        "attempted_at": "2026-10-17T17:43:43.637202+08:00",
+        "checked_at": "2026-12-05T07:44:58.514833+08:00",
+        "attempted_at": "2026-12-05T07:44:58.514833+08:00",
         "end_date": "2023-03-04",
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -2033,7 +2033,7 @@
       }
     }
   ],
-  "generated_at": "2026-12-04T02:41:29.091360+08:00",
+  "generated_at": "2026-12-05T07:44:58.514833+08:00",
   "source_url": "https://acgsecrets.hk/bangumi/202301/",
   "quality": {
     "source_count": 62,
