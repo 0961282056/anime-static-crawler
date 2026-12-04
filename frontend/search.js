@@ -1,12 +1,17 @@
 // Requires: settings, errors, data
 const searchMethods = {
-    async getAllQuarterData(signal) {
+    searchMatches(index) {
         const keyword = this.searchKeyword.normalize('NFKC').toLowerCase().trim();
-        const index = await this.getDataset('__search_index__', signal);
-        if (signal.aborted) throw createAbortError();
-        const matches = index.entries.filter(row => [row.identity[1], row.identity[2], row.story]
-            .some(value => value.normalize('NFKC').toLowerCase().includes(keyword)));
-        const quarters = [...new Set(matches.map(row => row.quarters[0]))];
+        return index.entries.filter(row =>
+            this.matchesFilters(row.weekday, row.airing_status) &&
+            [row.identity[1], row.identity[2], row.story]
+                .some(value => value.normalize('NFKC').toLowerCase().includes(keyword)));
+    },
+
+    async loadSearchCards(matches, signal, previousCards = []) {
+        const loaded = new Map(previousCards.map(anime => [anime.result_key, anime]));
+        const missing = matches.filter(row => !loaded.has(JSON.stringify(row.identity)));
+        const quarters = [...new Set(missing.map(row => row.quarters[0]))];
         const datasets = new Map();
         const controller = new AbortController();
         const abortSearch = () => controller.abort();
@@ -36,13 +41,13 @@ const searchMethods = {
             signal.removeEventListener('abort', abortSearch);
         }
         if (signal.aborted) throw createAbortError();
-        const anime_list = matches.map(row => {
+        return matches.map(row => {
             const key = JSON.stringify(row.identity);
+            if (loaded.has(key)) return loaded.get(key);
             const anime = datasets.get(row.quarters[0]).get(key);
             if (!anime) throw createDataError('SEARCH_VERSION', '搜尋資料已有更新，請重新載入頁面後再試。', {retryable: false});
             return {...anime, result_key: key, source_quarters: row.quarters.map(quarter => `${quarter.slice(0, 4)}年${quarter.slice(-1)}季`)};
         });
-        return {anime_list, generated_at: index.generated_at};
     },
 
     animeResultKey(anime) {
@@ -53,46 +58,47 @@ const searchMethods = {
         return (anime.source_quarters || []).join('、');
     },
 
-    resetVisibleAnime() {
-        this.visibleCount = SEARCH_PAGE_SIZE;
+    changeSearchFilters() {
+        if (this.searchKeyword.trim()) return this.loadData(false, false, {reuseIndex: true});
     },
 
     showMoreAnime(event) {
-        const previousCount = this.visibleAnime.length;
-        this.visibleCount += SEARCH_PAGE_SIZE;
-        if (event && (event.detail === 0 || !this.hasMoreAnime)) {
-            this.$nextTick(() => {
-                const title = document.querySelectorAll('.anime-card .title-copy')[previousCount];
-                if (title) title.focus();
-            });
-        }
+        if (this.loading || !this.hasMoreAnime) return;
+        return this.loadData(false, false, {
+            limit: this.visibleCount + SEARCH_PAGE_SIZE,
+            reuseIndex: true,
+            focusFrom: event && (event.detail === 0 || this.resultCount <= this.visibleCount + SEARCH_PAGE_SIZE)
+                ? this.visibleAnime.length : null,
+        });
+    },
+
+    get resultCount() {
+        return this.searchKeyword.trim() && this.searchIndex
+            ? this.searchMatches(this.searchIndex).length
+            : this.filteredAnime.length;
     },
 
     get visibleAnime() {
-        const list = this.filteredAnime;
-        return this.searchKeyword.trim() ? list.slice(0, this.visibleCount) : list;
+        return this.searchKeyword.trim() ? this.filteredAnime.slice(0, this.visibleCount) : this.filteredAnime;
     },
 
     get hasMoreAnime() {
-        return this.searchKeyword.trim().length > 0 && this.filteredAnime.length > this.visibleCount;
+        return this.searchKeyword.trim().length > 0 && this.resultCount > this.visibleAnime.length;
+    },
+
+    matchesFilters(weekday, airingStatus) {
+        const matchesDay = this.filterDay === '全部' || weekday === this.filterDay ||
+            (weekday === '一至五' && ['一', '二', '三', '四', '五'].includes(this.filterDay));
+        return matchesDay && (this.filterStatus === '全部' || airingStatus === this.filterStatus);
     },
 
     get filteredAnime() {
-        let list = this.rawAnimeList;
-
-        if (this.filterDay !== '全部') {
-            list = list.filter(item => (item.premiere_date || '無首播日期') === this.filterDay ||
-                (item.premiere_date === '一至五' && ['一', '二', '三', '四', '五'].includes(this.filterDay)));
-        }
-        if (this.filterStatus !== '全部') {
-            list = list.filter(item => (item.episodes?.airing_status || 'unknown') === this.filterStatus);
-        }
-
+        let list = this.rawAnimeList.filter(item => this.matchesFilters(
+            item.premiere_date || '無首播日期', item.episodes?.airing_status || 'unknown'));
         if (this.searchKeyword.trim()) {
-            const k = this.searchKeyword.normalize('NFKC').toLowerCase().trim();
+            const keyword = this.searchKeyword.normalize('NFKC').toLowerCase().trim();
             list = list.filter(item => [item.anime_name, item.original_name, item.story]
-                .some(value => typeof value === 'string' && value.normalize('NFKC').toLowerCase().includes(k))
-            );
+                .some(value => typeof value === 'string' && value.normalize('NFKC').toLowerCase().includes(keyword)));
         }
         return list;
     }

@@ -23,8 +23,12 @@ function animeApp() {
 
         // --- 3. 應用狀態 ---
         rawAnimeList: [],
+        searchIndex: null,
+        _searchIndexError: null,
+        _failedSearchOptions: undefined,
         shareList: [],
         loading: false,
+        loadingMore: false,
         loadError: null,
         storageWarning: '',
         _storageWarningDismissed: false,
@@ -57,6 +61,7 @@ function animeApp() {
             this.years = Object.keys(this.availableData).sort((a, b) => b - a);
             const savedDay = this.readStorage(this.STORAGE_KEYS.FILTER_DAY);
             this.filterDay = Object.hasOwn(BROADCAST_DAY_LABELS, savedDay) ? savedDay : '全部';
+            this.restoreReloadedSearch();
 
             // --- 🟢 第一層 $nextTick: 等待年份選單就緒 ---
             this.$nextTick(() => {
@@ -178,8 +183,8 @@ function animeApp() {
         },
 
         saveFilterDay() {
-            this.resetVisibleAnime();
             this.writeStorage(this.STORAGE_KEYS.FILTER_DAY, this.filterDay);
+            return this.changeSearchFilters();
         },
 
         updateSeasonOptions(targetSeason = null) {

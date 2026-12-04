@@ -40,3 +40,11 @@ async function installDatasetFixture(page, payloadForQuarter) {
 
 exports.fixtureRelease = fixtureRelease;
 exports.installDatasetFixture = installDatasetFixture;
+
+exports.indexRow = (anime, quarters) => ({
+  identity: [anime.bangumi_id, anime.anime_name, anime.original_name || '', anime.external_ids?.bangumi || null],
+  story: anime.story.normalize('NFKC').toLowerCase(),
+  quarters,
+  weekday: anime.premiere_date || '無首播日期',
+  airing_status: anime.episodes?.airing_status || 'unknown',
+});

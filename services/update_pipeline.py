@@ -268,7 +268,7 @@ def run_update_pipeline(
             and anime.episodes.attempted_at == now
             and anime.episodes.fetch_state in {"stale", "conflict"}
         ):
-            key = (anime.bangumi_id, anime.original_name, anime.external_ids.bangumi)
+            key = episode_refresh.identity(anime)
             reason = (
                 enricher.failures.get(episode_refresh.identity(anime), {})
                 if enricher
@@ -281,6 +281,11 @@ def run_update_pipeline(
                 "original_name": anime.original_name,
                 "subject_id": anime.external_ids.bangumi,
                 "provider": "bangumi" if anime.external_ids.bangumi else "unknown",
+                "last_attempt_at": anime.episodes.attempted_at.isoformat(),
+                "last_verified_at": anime.episodes.checked_at.isoformat()
+                if anime.episodes.checked_at
+                else None,
+                "source_urls": anime.episodes.source_urls,
                 "code": "metadata_conflict"
                 if anime.episodes.fetch_state == "conflict"
                 else "metadata_unavailable",
@@ -302,12 +307,31 @@ def run_update_pipeline(
         if enricher
         else []
     )
+    backlog = episode_refresh.refresh_backlog(rows, now)
+    deferred_identities = enricher.deferred if enricher else {}
+    retained = [
+        item
+        for item in backlog["items"]
+        if "previous_attempt_failed" in item["reasons"]
+        and (
+            key := (
+                item["card_id"],
+                item["anime_name"],
+                item["original_name"],
+                item["subject_id"],
+            )
+        )
+        not in failed_metadata
+        and key not in deferred_identities
+    ]
     failures += len(failed_metadata) + len(deferred)
     report.update(
         status="partial" if failures else "completed",
         episodes="completed",
         metadata_failures=len(failed_metadata),
         metadata_deferred=len(deferred),
+        metadata_retained=len(retained),
+        retained_metadata_issues=retained,
         metadata_issues=[*failed_metadata.values(), *deferred],
         bangumi_endpoint_stops=(
             enricher.client.endpoint_stops
@@ -316,7 +340,7 @@ def run_update_pipeline(
         ),
         failure_count=failures,
         changed_quarters=sorted(changed),
-        metadata_refresh=episode_refresh.refresh_backlog(rows, now),
+        metadata_refresh=backlog,
     )
     atomic_write_json(report_path, report)
     logger.info(
@@ -330,4 +354,7 @@ def run_update_pipeline(
         "total_records": len(all_records),
         "parse_failures": parse_failures,
         "partial_failures": failures,
+        "metadata_failures": len(failed_metadata),
+        "metadata_deferred": len(deferred),
+        "metadata_retained": len(retained),
     }

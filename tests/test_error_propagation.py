@@ -244,6 +244,9 @@ def test_crawl_summary_is_published_only_after_the_full_build_succeeds(
         b"record_count=321\n"
         b"parse_failures=4\n"
         b"partial_failures=0\n"
+        b"metadata_failures=0\n"
+        b"metadata_deferred=0\n"
+        b"metadata_retained=0\n"
     )
 
 

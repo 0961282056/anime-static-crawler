@@ -99,7 +99,7 @@ function validateDataset(payload) {
 }
 function validateSearchIndex(data, app) {
     const fail = () => { throw createDataError('SEARCH_SCHEMA', '搜尋資料不完整或版本不一致，請重新載入頁面。', {retryable: false}); };
-    if (!data || data.schema_version !== 1 || data.data_version !== app.dataVersion || !Array.isArray(data.entries) || data.entries.length > 50000) fail();
+    if (!data || data.schema_version !== 2 || data.data_version !== app.dataVersion || !Array.isArray(data.entries) || data.entries.length > 50000) fail();
     const quarters = Object.entries(app.availableData).flatMap(([year, seasons]) => seasons.map(season => `${year}_${season}`));
     const versions = data.quarter_versions;
     if (!versions || Object.keys(versions).length !== quarters.length || quarters.some(key => !/^[a-f0-9]{64}$/.test(versions[key]) || (app.quarterVersions[key] && app.quarterVersions[key] !== versions[key]))) fail();
@@ -107,6 +107,7 @@ function validateSearchIndex(data, app) {
     for (const row of data.entries) {
         const id = row?.identity;
         if (!Array.isArray(id) || id.length !== 4 || !/^anime-\d+$/.test(id[0]) || typeof id[1] !== 'string' || !id[1] || typeof id[2] !== 'string' || !(id[3] === null || (Number.isInteger(id[3]) && id[3] > 0)) || typeof row.story !== 'string' || row.story.length > 50000 || !Array.isArray(row.quarters) || !row.quarters.length || new Set(row.quarters).size !== row.quarters.length || row.quarters.some(key => !quarters.includes(key))) fail();
+        if (!Object.hasOwn(BROADCAST_DAY_LABELS, row.weekday) || !Object.hasOwn(AIRING_STATUS_LABELS, row.airing_status)) fail();
         const key = JSON.stringify(id);
         if (seen.has(key)) fail();
         seen.add(key);

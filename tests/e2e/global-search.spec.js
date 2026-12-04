@@ -1,5 +1,5 @@
 import {expect, test} from '@playwright/test';
-import {installDatasetFixture} from '../helpers/versioned-data.cjs';
+import {indexRow, installDatasetFixture} from '../helpers/versioned-data.cjs';
 
 test('keywords search historical quarters, merge repeated works and clear back to the selected quarter', async ({page}) => {
   await page.setViewportSize({width: 360, height: 800});
@@ -16,10 +16,7 @@ test('keywords search historical quarters, merge repeated works and clear back t
     '2018_冬': {generated_at: '2026-10-15T08:00:00+08:00', anime_list: [ancient]},
   });
   const index = fixture.index;
-  index.entries = [
-    {identity: [shared.bangumi_id, shared.anime_name, shared.original_name, null], story: shared.story, quarters: ['2026_秋', '2025_夏']},
-    {identity: [ancient.bangumi_id, ancient.anime_name, ancient.original_name, null], story: ancient.story, quarters: ['2018_冬']},
-  ];
+  index.entries = [indexRow(shared, ['2026_秋', '2025_夏']), indexRow(ancient, ['2018_冬'])];
   await page.route('**/search-index.json*', route => route.fulfill({contentType: 'application/json', body: JSON.stringify(index)}));
   const requested = [];
   await page.route('**/data/*.json*', route => {
