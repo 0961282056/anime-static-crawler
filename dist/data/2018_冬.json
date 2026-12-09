@@ -117,8 +117,8 @@
           "https://bgm.tv/subject/229165",
           "https://bgm.tv/subject/229165/ep"
         ],
-        "checked_at": "2026-10-17T17:29:24.147131+08:00",
-        "attempted_at": "2026-10-17T17:29:24.147131+08:00",
+        "checked_at": "2026-12-09T10:25:39.544496+08:00",
+        "attempted_at": "2026-12-09T10:25:39.544496+08:00",
         "end_date": "2018-03-26",
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -335,12 +335,11 @@
           "https://bgm.tv/subject/223407",
           "https://bgm.tv/subject/223407/ep"
         ],
-        "checked_at": "2026-10-14T05:03:54+08:00",
-        "attempted_at": "2026-10-15T13:34:12.981777+08:00",
+        "checked_at": "2026-12-09T10:25:39.544496+08:00",
+        "attempted_at": "2026-12-09T10:25:39.544496+08:00",
         "end_date": "2018-03-27",
-        "note": "Bangumi 官方資料快照（截至 2026-10-14，非即時更新）；依日本首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
-        "source_kind": "bangumi_archive",
-        "source_snapshot_date": "2026-10-14"
+        "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
+        "source_kind": "bangumi_api"
       },
       "story_source": {
         "provider": "bangumi",
@@ -1697,8 +1696,8 @@
           "https://bgm.tv/subject/190441",
           "https://bgm.tv/subject/190441/ep"
         ],
-        "checked_at": "2026-10-17T17:30:07.453618+08:00",
-        "attempted_at": "2026-10-17T17:30:07.453618+08:00",
+        "checked_at": "2026-12-09T10:25:39.544496+08:00",
+        "attempted_at": "2026-12-09T10:25:39.544496+08:00",
         "end_date": "2018-05-19",
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1762,8 +1761,8 @@
           "https://bgm.tv/subject/211844",
           "https://bgm.tv/subject/211844/ep"
         ],
-        "checked_at": "2026-11-06T06:38:00.389744+08:00",
-        "attempted_at": "2026-11-06T06:38:00.389744+08:00",
+        "checked_at": "2026-12-09T10:25:39.544496+08:00",
+        "attempted_at": "2026-12-09T10:25:39.544496+08:00",
         "end_date": "2018-03-25",
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1858,15 +1857,15 @@
         "aired_episodes": 12,
         "airing_status": "finished",
         "episode_count_status": "confirmed",
-        "fetch_state": "ok",
+        "fetch_state": "stale",
         "source_urls": [
           "https://bgm.tv/subject/230517",
           "https://bgm.tv/subject/230517/ep"
         ],
         "checked_at": "2026-10-14T05:03:54+08:00",
-        "attempted_at": "2026-10-15T13:34:12.981777+08:00",
+        "attempted_at": "2026-12-09T10:25:39.544496+08:00",
         "end_date": "2018-03-25",
-        "note": "Bangumi 官方資料快照（截至 2026-10-14，非即時更新）；依日本首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
+        "note": "更新未成功，保留上次確認資料。",
         "source_kind": "bangumi_archive",
         "source_snapshot_date": "2026-10-14"
       },
@@ -1908,7 +1907,7 @@
       }
     }
   ],
-  "generated_at": "2026-12-04T02:41:29.091360+08:00",
+  "generated_at": "2026-12-09T10:25:39.544496+08:00",
   "source_url": "https://acgsecrets.hk/bangumi/201801/",
   "quality": {
     "source_count": 59,

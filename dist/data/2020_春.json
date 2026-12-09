@@ -125,8 +125,8 @@
           "https://bgm.tv/subject/272188",
           "https://bgm.tv/subject/272188/ep"
         ],
-        "checked_at": "2026-11-07T06:00:02.125150+08:00",
-        "attempted_at": "2026-11-07T06:00:02.125150+08:00",
+        "checked_at": "2026-12-09T10:25:39.544496+08:00",
+        "attempted_at": "2026-12-09T10:25:39.544496+08:00",
         "end_date": "2020-06-22",
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1914,7 +1914,7 @@
           "https://bgm.tv/subject/300865/ep"
         ],
         "checked_at": "2026-10-14T05:03:54+08:00",
-        "attempted_at": "2026-11-28T08:25:20.278033+08:00",
+        "attempted_at": "2026-12-09T10:25:39.544496+08:00",
         "end_date": "2020-05-24",
         "note": "更新未成功，保留上次確認資料。",
         "source_kind": "bangumi_archive",
@@ -1965,7 +1965,7 @@
       }
     }
   ],
-  "generated_at": "2026-12-04T02:41:29.091360+08:00",
+  "generated_at": "2026-12-09T10:25:39.544496+08:00",
   "source_url": "https://acgsecrets.hk/bangumi/202004/",
   "quality": {
     "source_count": 59,
