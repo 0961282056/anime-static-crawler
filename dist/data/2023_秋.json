@@ -1102,7 +1102,7 @@
       },
       "episodes": {
         "total_episodes": null,
-        "aired_episodes": 143,
+        "aired_episodes": 144,
         "airing_status": "airing",
         "episode_count_status": "unknown",
         "fetch_state": "ok",
@@ -1111,8 +1111,8 @@
           "https://beyblade.takaratomy.co.jp/anime/newsList/newsA260925.html",
           "https://bgm.tv/subject/418599/ep"
         ],
-        "checked_at": "2026-12-10T14:42:10.141538+08:00",
-        "attempted_at": "2026-12-10T14:42:10.141538+08:00",
+        "checked_at": "2026-12-12T16:40:02.851815+08:00",
+        "attempted_at": "2026-12-12T16:40:02.851815+08:00",
         "end_date": null,
         "note": "依已核對官方範圍自動更新；最終總集數未知，不以資料庫已落後的總話數封頂。",
         "source_kind": "bangumi_api"
@@ -2306,7 +2306,7 @@
       }
     }
   ],
-  "generated_at": "2026-12-11T16:24:56.058265+08:00",
+  "generated_at": "2026-12-12T16:40:02.851815+08:00",
   "source_url": "https://acgsecrets.hk/bangumi/202310/",
   "quality": {
     "source_count": 74,
