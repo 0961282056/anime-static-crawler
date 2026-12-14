@@ -292,7 +292,7 @@
           "https://www.web.nhk/tv/an/zenitendo/pl/series-tep-4NX2MRW758/list?page=15"
         ],
         "checked_at": "2026-12-03T13:29:30.533809+08:00",
-        "attempted_at": "2026-12-13T14:48:51.316850+08:00",
+        "attempted_at": "2026-12-14T14:59:04.393553+08:00",
         "end_date": null,
         "note": "官方目錄本次查證未成功，保留上次已確認節目數與查證時間。",
         "source_kind": "official_catalogue"
@@ -486,11 +486,11 @@
           "https://bgm.tv/subject/292273",
           "https://bgm.tv/subject/292273/ep"
         ],
-        "checked_at": "2026-11-12T07:23:55.966371+08:00",
-        "attempted_at": "2026-11-12T07:23:55.966371+08:00",
+        "checked_at": "2026-12-14T14:59:04.393553+08:00",
+        "attempted_at": "2026-12-14T14:59:04.393553+08:00",
         "end_date": "2020-12-22",
-        "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
-        "source_kind": "bangumi_api"
+        "note": "Bangumi 頁面備援（bangumi.tv）；依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
+        "source_kind": "bangumi_html"
       }
     },
     {
@@ -812,11 +812,11 @@
           "https://bgm.tv/subject/316107",
           "https://bgm.tv/subject/316107/ep"
         ],
-        "checked_at": "2026-11-13T06:40:15.379825+08:00",
-        "attempted_at": "2026-11-13T06:40:15.379825+08:00",
+        "checked_at": "2026-12-14T14:59:04.393553+08:00",
+        "attempted_at": "2026-12-14T14:59:04.393553+08:00",
         "end_date": "2021-04-09",
-        "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
-        "source_kind": "bangumi_api"
+        "note": "Bangumi 頁面備援（bangumi.tv）；依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
+        "source_kind": "bangumi_html"
       },
       "story_source": {
         "provider": "bangumi",
@@ -1897,7 +1897,7 @@
       }
     }
   ],
-  "generated_at": "2026-12-13T14:48:51.316850+08:00",
+  "generated_at": "2026-12-14T14:59:04.393553+08:00",
   "source_url": "https://acgsecrets.hk/bangumi/202010/",
   "quality": {
     "source_count": 58,
