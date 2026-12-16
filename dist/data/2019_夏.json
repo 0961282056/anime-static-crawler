@@ -522,8 +522,8 @@
           "https://bgm.tv/subject/239912",
           "https://bgm.tv/subject/239912/ep"
         ],
-        "checked_at": "2026-10-17T17:34:11.088714+08:00",
-        "attempted_at": "2026-10-17T17:34:11.088714+08:00",
+        "checked_at": "2026-12-17T07:23:14.503702+08:00",
+        "attempted_at": "2026-12-17T07:23:14.503702+08:00",
         "end_date": "2019-10-02",
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -688,8 +688,8 @@
           "https://bgm.tv/subject/266794",
           "https://bgm.tv/subject/266794/ep"
         ],
-        "checked_at": "2026-10-17T17:34:15.480362+08:00",
-        "attempted_at": "2026-10-17T17:34:15.480362+08:00",
+        "checked_at": "2026-12-17T07:23:14.503702+08:00",
+        "attempted_at": "2026-12-17T07:23:14.503702+08:00",
         "end_date": "2019-12-13",
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1320,7 +1320,7 @@
           "https://bgm.tv/subject/283272/ep"
         ],
         "checked_at": "2026-10-14T05:03:54+08:00",
-        "attempted_at": "2026-12-09T10:25:39.544496+08:00",
+        "attempted_at": "2026-12-17T07:23:14.503702+08:00",
         "end_date": "2019-09-01",
         "note": "更新未成功，保留上次確認資料。",
         "source_kind": "bangumi_archive",
@@ -1409,7 +1409,7 @@
       }
     }
   ],
-  "generated_at": "2026-12-16T15:56:50.015054+08:00",
+  "generated_at": "2026-12-17T07:23:14.503702+08:00",
   "source_url": "https://acgsecrets.hk/bangumi/201907/",
   "quality": {
     "source_count": 44,
