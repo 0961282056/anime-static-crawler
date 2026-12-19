@@ -310,10 +310,17 @@ class DataRepository:
                     raise DataContractError(
                         "Reviewed broadcast weekday conflicts with source; review required"
                     )
+                updates = {}
                 if effective.premiere_date == "無首播日期":
-                    effective = effective.model_copy(
-                        update={"premiere_date": review["weekday"]}
-                    )
+                    updates["premiere_date"] = review["weekday"]
+                if clock := review.get("premiere_time"):
+                    if effective.premiere_time not in {"無首播時間", clock}:
+                        raise DataContractError(
+                            "Reviewed broadcast time conflicts with source; review required"
+                        )
+                    updates["premiere_time"] = clock
+                if updates:
+                    effective = effective.model_copy(update=updates)
                     validated_records[index] = effective
             if old and (
                 (reviewed_source(old) and not reviewed_source(effective))

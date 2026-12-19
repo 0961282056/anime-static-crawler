@@ -155,6 +155,33 @@ def subject_identity_matches(anime: Anime, subject: dict[str, Any]) -> bool:
     return reviewed_identity(anime, subject) is not None
 
 
+def _reviewed_pending_tail(main: dict[int, dict], reviewed: dict, today: date) -> bool:
+    """A dated next episode must separate aired entries from year-only slots."""
+    tail = reviewed.get("year_only_tail")
+    if not tail:
+        return False
+    last = None
+    pending = False
+    for number, entry in enumerate(sorted(main.values(), key=lambda e: e["sort"]), 1):
+        if entry["sort"] != number:
+            return False
+        raw = entry.get("airdate")
+        if day := _date(raw):
+            if pending or (last and day < last):
+                return False
+            last = day
+        elif (
+            last is not None
+            and last >= today
+            and tail.get(str(entry["id"])) == [number, raw]
+            and int(raw) > today.year
+        ):
+            pending = True
+        else:
+            return False
+    return pending
+
+
 def parse_episode_metadata(
     anime: Anime,
     subject: dict[str, Any],
@@ -231,11 +258,34 @@ def parse_episode_metadata(
         numbers.add(number)
         main[identity] = entry
 
+    binding = reviewed_identity(anime, subject) or {}
+    excluded = False
+    if placeholder := binding.get("deleted_placeholder"):
+        candidate = main.get(placeholder["id"])
+        if (
+            candidate
+            and not invalid
+            and total == placeholder["sort"] - 1
+            and numbers == set(range(1, placeholder["sort"] + 1))
+            and all(
+                _date(e.get("airdate")) for e in main.values() if e is not candidate
+            )
+            and all(candidate.get(k) == v for k, v in placeholder.items())
+        ):
+            del main[placeholder["id"]]
+            numbers.discard(placeholder["sort"])
+            excluded = True
+
     dated = [_date(entry.get("airdate")) for entry in main.values()]
     aired = sum(value is not None and value < today for value in dated)
     # Missing dates could hide additional already-aired episodes. Do not
     # present an incomplete lower bound as an exact progress count.
-    progress = aired if main and all(value is not None for value in dated) else None
+    pending_tail = _reviewed_pending_tail(main, binding, today)
+    progress = (
+        aired
+        if main and (pending_tail or all(value is not None for value in dated))
+        else None
+    )
     has_gap = bool(numbers) and max(numbers) - min(numbers) + 1 != len(numbers)
     if has_gap:
         progress = None
@@ -339,6 +389,10 @@ def parse_episode_metadata(
         if scoped
         else "來源結束日期早於首播，未採用；播出狀態待確認。"
         if invalid_end
+        else "僅計已過首播日的正篇。來源第 12 筆標為待刪且僅填 2099 年，排除該筆。"
+        if excluded
+        else "已逐集核對至下一集的首播日，當日及未來集目不計入。後續僅填年份的占位資料不推算總集數。"
+        if pending_tail
         else "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
     )
 
@@ -602,11 +656,23 @@ class EpisodeEnricher:
                     )
             info = self.snapshots[key]
             if info is None:
+                # The workflow artifact may be unavailable after retention expires.
+                # Publish only a fixed category or status, never a transport message.
+                failure = self.failures[key]
+                reason = {
+                    "official_timeout": "讀取逾時",
+                    "official_transport_error": "連線失敗",
+                    "official_budget_exhausted": "查詢額度或時間用完",
+                    "official_contract_error": "目錄不完整或與既有紀錄不符",
+                }.get(failure["code"], "無法讀取")
+                status = failure.get("http_status")
+                if type(status) is int and 100 <= status <= 599:
+                    reason = f"HTTP {status}"
                 info = previous.model_copy(
                     update={
                         "fetch_state": "stale",
                         "attempted_at": now,
-                        "note": "官方目錄本次查證未成功，保留上次已確認節目數與查證時間。",
+                        "note": f"NHK 官方目錄本次查證未成功（{reason}），保留上次已確認節目數與查證時間。",
                     }
                 )
             return record.model_copy(update={"episodes": info})

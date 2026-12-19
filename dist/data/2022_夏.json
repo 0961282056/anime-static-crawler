@@ -1665,17 +1665,17 @@
         "aired_episodes": 9,
         "airing_status": "finished",
         "episode_count_status": "confirmed",
-        "fetch_state": "stale",
+        "fetch_state": "ok",
         "source_urls": [
           "https://bgm.tv/subject/342673",
           "https://bgm.tv/subject/342673/ep"
         ],
-        "checked_at": "2026-10-14T05:03:54+08:00",
-        "attempted_at": "2026-12-17T07:23:14.503702+08:00",
+        "checked_at": "2026-12-19T17:02:18.435294+08:00",
+        "attempted_at": "2026-12-19T17:02:18.435294+08:00",
         "end_date": "2022-09-11",
-        "note": "更新未成功，保留上次確認資料。",
+        "note": "Bangumi 公開條目本次無法核對。改用 2026-12-16 資料快照，逐集確認電視正篇與結束日期，排除特別篇。",
         "source_kind": "bangumi_archive",
-        "source_snapshot_date": "2026-10-14"
+        "source_snapshot_date": "2026-12-16"
       },
       "story_source": {
         "provider": "bangumi",
@@ -1722,7 +1722,7 @@
       }
     }
   ],
-  "generated_at": "2026-12-17T07:23:14.503702+08:00",
+  "generated_at": "2026-12-19T17:02:18.435294+08:00",
   "source_url": "https://acgsecrets.hk/bangumi/202207/",
   "quality": {
     "source_count": 51,
