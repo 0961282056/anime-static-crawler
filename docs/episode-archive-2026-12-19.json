@@ -1,0 +1,147 @@
+{
+  "verified_at": "2026-12-19T17:02:18.435294+08:00",
+  "source": "https://github.com/bangumi/Archive/releases/download/archive/dump-2026-12-15.210342Z.zip",
+  "asset_id": 887137252,
+  "sha256": "3a537c772b25d7a8c2d5e7d9805a9034106986c2533ec4af6c5e41f0c12aee65",
+  "snapshot_at": "2026-12-16T05:03:43+08:00",
+  "comparison": "episode-followup-2026-10-15/archive-provider-evidence.jsonl",
+  "scope": "公開 API 回傳 404，備援頁無有效條目。以新快照核對動畫 ID、名稱、首播、結束日期，以及逐筆正篇 ID、次序和日期。排除非正篇。年度表僅交叉比對電視版本的起訖日及話數，未使用百科原文。",
+  "wikipedia_annual_lists": {
+    "2020": {
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94938183",
+      "revision_at": "2026-10-11T08:33:35Z"
+    },
+    "2022": {
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93349055",
+      "revision_at": "2026-07-07T04:03:11Z"
+    },
+    "2019": {
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94938192",
+      "revision_at": "2026-10-11T08:33:56Z"
+    },
+    "2018": {
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=86686979",
+      "revision_at": "2025-04-04T01:37:52Z"
+    },
+    "2021": {
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93668129",
+      "revision_at": "2026-07-27T12:00:55Z"
+    },
+    "2023": {
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93356362",
+      "revision_at": "2026-07-07T14:28:48Z"
+    }
+  },
+  "records": [
+    {
+      "quarter": "2018_冬",
+      "card_id": "anime-593",
+      "subject_id": 230517,
+      "first": "2018-01-07",
+      "end": "2018-03-25",
+      "main_count": 12,
+      "excluded": 0,
+      "annual_list": "2018"
+    },
+    {
+      "quarter": "2019_夏",
+      "card_id": "anime-276",
+      "subject_id": 283272,
+      "first": "2019-07-07",
+      "end": "2019-09-01",
+      "main_count": 8,
+      "excluded": 0,
+      "annual_list": "2019"
+    },
+    {
+      "quarter": "2020_夏",
+      "card_id": "anime-157",
+      "subject_id": 306993,
+      "first": "2020-07-05",
+      "end": "2020-08-30",
+      "main_count": 9,
+      "excluded": 0,
+      "annual_list": "2020"
+    },
+    {
+      "quarter": "2020_春",
+      "card_id": "anime-114",
+      "subject_id": 300865,
+      "first": "2020-04-05",
+      "end": "2020-05-24",
+      "main_count": 8,
+      "excluded": 0,
+      "annual_list": "2020"
+    },
+    {
+      "quarter": "2020_秋",
+      "card_id": "anime-661",
+      "subject_id": 314312,
+      "first": "2020-10-04",
+      "end": "2020-11-22",
+      "main_count": 8,
+      "excluded": 0,
+      "annual_list": "2020"
+    },
+    {
+      "quarter": "2020_秋",
+      "card_id": "anime-660",
+      "subject_id": 316106,
+      "first": "2020-10-04",
+      "end": "2020-12-20",
+      "main_count": 12,
+      "excluded": 0,
+      "annual_list": null
+    },
+    {
+      "quarter": "2021_秋",
+      "card_id": "anime-1004",
+      "subject_id": 328356,
+      "first": "2021-10-01",
+      "end": "2021-11-26",
+      "main_count": 9,
+      "excluded": 0,
+      "annual_list": "2021"
+    },
+    {
+      "quarter": "2021_秋",
+      "card_id": "anime-1002",
+      "subject_id": 345771,
+      "first": "2021-10-03",
+      "end": "2021-11-21",
+      "main_count": 8,
+      "excluded": 0,
+      "annual_list": "2021"
+    },
+    {
+      "quarter": "2022_夏",
+      "card_id": "anime-1136",
+      "subject_id": 342673,
+      "first": "2022-07-03",
+      "end": "2022-09-11",
+      "main_count": 9,
+      "excluded": 3,
+      "annual_list": "2022"
+    },
+    {
+      "quarter": "2022_春",
+      "card_id": "anime-1087",
+      "subject_id": 354246,
+      "first": "2022-04-03",
+      "end": "2022-06-05",
+      "main_count": 8,
+      "excluded": 2,
+      "annual_list": "2022"
+    },
+    {
+      "quarter": "2023_冬",
+      "card_id": "anime-1242",
+      "subject_id": 359059,
+      "first": "2023-01-08",
+      "end": "2023-03-12",
+      "main_count": 8,
+      "excluded": 2,
+      "annual_list": "2023"
+    }
+  ]
+}

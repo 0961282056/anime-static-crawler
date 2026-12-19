@@ -701,13 +701,21 @@
     "subject_id": 537738,
     "subject_name": "とある暗部の少女共棲",
     "first_air_date": "2026-10-09",
-    "reviewed_on": "2026-10-14",
-    "basis": "Reviewed existing explicit source link, series/season title and first-air date; exact tuple only.",
+    "reviewed_on": "2026-12-19",
+    "basis": "Bangumi 話數與欄位均列 11 話，正篇 1～11 具完整日期。第 12 筆標記待删除，年份 2099。維基百科第 96150016 版亦列第 10 話 12 月 18 日、第 11 話 12 月 25 日。",
     "source_urls": [
       "https://acgsecrets.hk/bangumi/202610/",
-      "https://bgm.tv/subject/537738"
+      "https://bgm.tv/subject/537738",
+      "https://bgm.tv/subject/537738/ep",
+      "https://zh.wikipedia.org/w/index.php?oldid=96150016"
     ],
-    "scope_note": "僅計算所連結資料庫條目的正篇；同系列其他季／篇不合併。"
+    "scope_note": "只排除下列精確匹配的待刪占位，名稱或日期改變即重新檢查衝突。",
+    "deleted_placeholder": {
+      "id": 1738570,
+      "sort": 12,
+      "name": "待删除",
+      "airdate": "2099"
+    }
   },
   {
     "card_id": "anime-1851",
@@ -3259,5 +3267,149 @@
       "https://bgm.tv/subject/618527/ep"
     ],
     "scope_note": "僅採第三季第二季度的 13 筆正篇計畫，排除第一部分；預定不作為已播紀錄。"
+  },
+  {
+    "card_id": "anime-1922",
+    "anime_name": "Let's Play 充滿挑戰的人生",
+    "source_original_name": "Let’s Play クエストだらけのマイライフ",
+    "subject_id": 460183,
+    "subject_name": "Let's Play クエストだらけのマイライフ",
+    "first_air_date": "2025-10-01",
+    "reviewed_on": "2026-12-19",
+    "basis": "季度卡片明示 460183，日文標題只差撇號字形，首播均為 2025-10-01。",
+    "source_urls": [
+      "https://acgsecrets.hk/bangumi/202510/",
+      "https://api.bgm.tv/v0/subjects/460183"
+    ],
+    "scope_note": "只採本作 TV 正篇，不延伸至其他條目。"
+  },
+  {
+    "card_id": "anime-2399",
+    "anime_name": "Everyday Host 新作系列",
+    "source_original_name": "えぶりでいホスト 新シリーズ",
+    "subject_id": 611890,
+    "subject_name": "えぶりでいホスト Season2",
+    "first_air_date": "2027-01-13",
+    "reviewed_on": "2026-12-19",
+    "basis": "2027 冬卡片明示 611890，與 Bangumi 均連至東京電視台同一官網。2026-12-18 公告確認續作 2027-01-13 首播。",
+    "source_urls": [
+      "https://acgsecrets.hk/bangumi/202701/",
+      "https://api.bgm.tv/v0/subjects/611890",
+      "https://www.tv-tokyo.co.jp/anime/everydayhost/news/index.html#243491",
+      "https://www.tv-tokyo.co.jp/anime/everydayhost/onair/"
+    ],
+    "scope_note": "只採新系列 Season2，不沿用 2025 年第一季集目。",
+    "summary_scope": "full_linked_subject"
+  },
+  {
+    "card_id": "anime-2313",
+    "anime_name": "PSYREN－末日遊戲－",
+    "source_original_name": "PSYREN -サイレン-",
+    "subject_id": 614640,
+    "subject_name": "PSYREN -サイレン-",
+    "first_air_date": "2026-10-05",
+    "reviewed_on": "2026-12-19",
+    "basis": "2026 秋卡片及條目原名、首播相同。第 9 話有明確未來日期，後方第 10～12 筆只有 2099 年的占位值。",
+    "source_urls": [
+      "https://acgsecrets.hk/bangumi/202610/",
+      "https://api.bgm.tv/v0/subjects/614640",
+      "https://bgm.tv/subject/614640/ep"
+    ],
+    "scope_note": "只用連續且有日期的正篇確認進度，不由占位筆數推算總數。",
+    "year_only_tail": {
+      "1746071": [
+        10,
+        "2099"
+      ],
+      "1746072": [
+        11,
+        "2099"
+      ],
+      "1746073": [
+        12,
+        "2099"
+      ]
+    }
+  },
+  {
+    "card_id": "anime-2324",
+    "anime_name": "異境奇緣",
+    "source_original_name": "彼方から",
+    "subject_id": 636058,
+    "subject_name": "彼方から",
+    "first_air_date": "2026-10-04",
+    "reviewed_on": "2026-12-19",
+    "basis": "2026 秋卡片及條目原名、首播相同。第 12 話有明確未來日期，第 13～24 筆只列 2027 年。",
+    "source_urls": [
+      "https://acgsecrets.hk/bangumi/202610/",
+      "https://api.bgm.tv/v0/subjects/636058",
+      "https://bgm.tv/subject/636058/ep"
+    ],
+    "scope_note": "只用連續且有日期的正篇確認進度，不由占位筆數推算總數。",
+    "year_only_tail": {
+      "1793636": [
+        13,
+        "2027"
+      ],
+      "1793637": [
+        14,
+        "2027"
+      ],
+      "1793638": [
+        15,
+        "2027"
+      ],
+      "1793639": [
+        16,
+        "2027"
+      ],
+      "1793640": [
+        17,
+        "2027"
+      ],
+      "1793641": [
+        18,
+        "2027"
+      ],
+      "1793642": [
+        19,
+        "2027"
+      ],
+      "1793643": [
+        20,
+        "2027"
+      ],
+      "1793644": [
+        21,
+        "2027"
+      ],
+      "1793645": [
+        22,
+        "2027"
+      ],
+      "1793646": [
+        23,
+        "2027"
+      ],
+      "1793647": [
+        24,
+        "2027"
+      ]
+    }
+  },
+  {
+    "card_id": "anime-660",
+    "anime_name": "ETERNITY ～深夜的濡戀頻道♡～",
+    "source_original_name": "エタニティ ～深夜の濡恋ちゃんねる♥～",
+    "subject_id": 316106,
+    "subject_name": "エタニティ ～深夜の濡恋ちゃんねる♡～",
+    "first_air_date": "2020-10-04",
+    "reviewed_on": "2026-12-19",
+    "basis": "卡片與快照首播日及官網 eternity-nurechan.com 相同，原名只有愛心符號差異。逐集核對 12 筆正篇。",
+    "source_urls": [
+      "https://acgsecrets.hk/bangumi/202010/",
+      "https://github.com/bangumi/Archive/releases/download/archive/dump-2026-12-15.210342Z.zip"
+    ],
+    "scope_note": "只採原條目正篇，不依小說數量推算集數。"
   }
 ]

@@ -216,3 +216,20 @@ def test_successful_official_verification_remains_cached_for_seven_days(anime):
     )
     official.fetch.assert_not_called()
     assert next_refresh_at(fresh, NOW) == NOW + timedelta(days=7)
+
+
+def test_retry_only_timed_out_page_within_original_budget(monkeypatch):
+    monkeypatch.setattr("services.official_catalogue.time.sleep", lambda _: None)
+    session = Mock()
+    response = Mock(status_code=200, text="complete")
+    session.get.side_effect = [requests.Timeout(), response]
+    client = NHKCatalogueClient(session, request_budget=2)
+    assert client._get(LIST_URL) == "complete"
+    assert session.get.call_count == 2
+    assert client.remaining == 0
+    response.close.assert_called_once()
+    session.get.side_effect = requests.Timeout()
+    with pytest.raises(OfficialSourceUnavailable) as caught:
+        NHKCatalogueClient(session, request_budget=1)._get(LIST_URL)
+    assert caught.value.code == "official_timeout"
+    assert session.get.call_count == 3

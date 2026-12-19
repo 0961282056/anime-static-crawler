@@ -17,6 +17,7 @@ def reviewed_record(row, anime_record_factory, *, weekday="無首播日期"):
             "original_name": row["original_name"],
             "external_ids": {"bangumi": row["subject_id"]},
             "premiere_date": weekday,
+            "premiere_time": "無首播時間",
             "episodes": EpisodeMetadata(
                 checked_at="2026-10-16T00:00:00+08:00"
             ).model_dump(),
@@ -110,3 +111,17 @@ def test_first_write_cannot_replace_reviewed_scope_with_a_different_weekday(
     with pytest.raises(DataContractError, match="Reviewed broadcast weekday conflicts"):
         write(repository, original)
     assert not repository.quarter_path("2021", "秋").exists()
+
+
+def test_host_sequel_retains_the_reviewed_late_night_clock(
+    tmp_path, anime_record_factory
+):
+    row = next(r for r in broadcast_reviews() if r["card_id"] == "anime-2399")
+    source = reviewed_record(row, anime_record_factory)
+    repository = DataRepository(tmp_path, DataQualityPolicy())
+    write(repository, source)
+    result = repository.load_quarter("2021", "秋").anime_list[0]
+    assert (result.premiere_date, result.premiere_time) == ("三", "24:26")
+    with pytest.raises(DataContractError, match="Reviewed broadcast time conflicts"):
+        write(repository, source.model_copy(update={"premiere_time": "00:26"}))
+    assert repository.load_quarter("2021", "秋").anime_list[0] == result

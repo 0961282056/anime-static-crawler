@@ -64,5 +64,20 @@
     "source_kind": "bangumi_api",
     "display_note": "影片分次於網路公開，不是每週固定更新。",
     "scope_note": "既有精確BG303553正篇4筆公開日間隔49、49、34日，不是固定每週放送。最後一筆為星期五，不把首支影片的星期六當固定星期。保留來源季度、4集及原有狀態，不推論完結。"
+  },
+  {
+    "card_id": "anime-2399",
+    "anime_name": "Everyday Host 新作系列",
+    "original_name": "えぶりでいホスト 新シリーズ",
+    "subject_id": 611890,
+    "weekday": "三",
+    "premiere_time": "24:26",
+    "source_url": "https://www.tv-tokyo.co.jp/anime/everydayhost/onair/",
+    "checked_at": "2026-12-19T16:56:40.674509+08:00",
+    "excerpt": "2027年1月13日からテレ東ほかにて 毎週水曜深夜24時26分～放送決定！",
+    "document_sha256": "09c31959bf063e347c17a1c110715693417b6e16988b4e158c714fc12d40a803",
+    "source_kind": "official",
+    "display_note": "東京電視台自 2027 年 1 月 13 日起，每週三深夜 24:26 播出（日本節目表時間）。",
+    "scope_note": "續作電視首播，保留日本節目表跨日寫法，與週五串流分開。"
   }
 ]

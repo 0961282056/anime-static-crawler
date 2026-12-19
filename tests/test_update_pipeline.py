@@ -194,6 +194,7 @@ def test_official_failure_report_identifies_source_and_status_without_exception_
         assert info.aired_episodes == old.episodes.aired_episodes
         assert info.checked_at == old.episodes.checked_at
         assert info.attempted_at == NOW and info.fetch_state == "stale"
+        assert "HTTP 403" in info.note and secret_message not in info.note
 
 
 @pytest.fixture

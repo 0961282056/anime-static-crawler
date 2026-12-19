@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import get_args
 from urllib.parse import urlsplit
 
-from models import BroadcastDay
+from models import BROADCAST_TIME_PATTERN, BroadcastDay
 
 
 @cache
@@ -27,6 +27,14 @@ def broadcast_reviews() -> list[dict]:
             or type(row["subject_id"]) is not int
             or row["subject_id"] <= 0
             or row["weekday"] not in set(get_args(BroadcastDay)) - {"無首播日期"}
+            or (
+                "premiere_time" in row
+                and (
+                    not isinstance(row["premiere_time"], str)
+                    or row["premiere_time"] == "無首播時間"
+                    or not BROADCAST_TIME_PATTERN.fullmatch(row["premiere_time"])
+                )
+            )
             or not row["anime_name"]
             or not row["original_name"]
             or parsed.scheme != "https"

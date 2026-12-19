@@ -97,6 +97,21 @@ class NHKCatalogueClient:
         self.baseline = baseline
 
     def _get(self, url: str) -> str:
+        try:
+            return self._request_page(url)
+        except OfficialSourceUnavailable as exc:
+            # One slow page should not discard the other fourteen. Reuse the
+            # same rate limiter and budgets, never retry denials or bad data.
+            if (
+                exc.code != "official_timeout"
+                or self.remaining <= 0
+                or self.started is None
+                or time.monotonic() - self.started >= self.time_budget
+            ):
+                raise
+            return self._request_page(url)
+
+    def _request_page(self, url: str) -> str:
         if self.started is None:
             self.started = time.monotonic()
         if self.remaining <= 0 or time.monotonic() - self.started >= self.time_budget:

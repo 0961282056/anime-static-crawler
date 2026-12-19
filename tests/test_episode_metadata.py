@@ -1085,3 +1085,168 @@ def test_conflict_keeps_success_history_until_real_recovery(
     assert recovered.episodes.fetch_state == "ok"
     assert recovered.episodes.checked_at == recovered_at
     assert recovered.episodes.attempted_at == recovered_at
+
+
+def linked_subject(factory, card, title, original, sid, name, first, total=0):
+    record = anime(
+        factory,
+        bangumi_id=card,
+        anime_name=title,
+        original_name=original,
+        external_ids={"bangumi": sid},
+    )
+    return record, {**subject(total), "id": sid, "name": name, "date": first}
+
+
+@pytest.mark.parametrize(
+    ("card", "title", "original", "sid", "first", "n", "slot", "year"),
+    [
+        (
+            "anime-2313",
+            "PSYREN－末日遊戲－",
+            "PSYREN -サイレン-",
+            614640,
+            "2026-10-05",
+            10,
+            1746071,
+            "2099",
+        ),
+        (
+            "anime-2324",
+            "異境奇緣",
+            "彼方から",
+            636058,
+            "2026-10-04",
+            13,
+            1793636,
+            "2027",
+        ),
+    ],
+)
+def test_only_reviewed_future_tail_after_a_dated_next_episode(
+    anime_record_factory, card, title, original, sid, first, n, slot, year
+):
+    a, s = linked_subject(
+        anime_record_factory, card, title, original, sid, original, first
+    )
+    entries = [episode(i, first, subject_id=sid) for i in range(1, n - 1)]
+    entries += [
+        episode(n - 1, "2026-12-20", subject_id=sid),
+        episode(n, year, id=slot, subject_id=sid),
+    ]
+    now = datetime(2026, 12, 19, 12, tzinfo=TAIPEI_TZ)
+    info = parse_episode_metadata(a, s, entries, now)
+    assert info.aired_episodes == n - 2 and info.total_episodes is None
+    assert info.airing_status == "airing"
+    assert (
+        parse_episode_metadata(a, s, entries, now + timedelta(days=2)).aired_episodes
+        is None
+    )
+    assert (
+        parse_episode_metadata(
+            a.model_copy(update={"bangumi_id": "anime-42"}), s, entries, now
+        ).aired_episodes
+        is None
+    )
+    for change in [
+        {"id": slot + 1},
+        {"airdate": "2026"},
+        {"airdate": ""},
+        {"airdate": None},
+    ]:
+        assert (
+            parse_episode_metadata(
+                a, s, [*entries[:-1], {**entries[-1], **change}], now
+            ).aired_episodes
+            is None
+        )
+    assert parse_episode_metadata(a, s, entries[1:], now).aired_episodes is None
+    assert (
+        parse_episode_metadata(
+            a, s, [*entries, episode(n + 1, "2027-01-01", subject_id=sid)], now
+        ).aired_episodes
+        is None
+    )
+    assert (
+        parse_episode_metadata(a, s, entries[1:3] + entries[4:], now).fetch_state
+        == "conflict"
+    )
+
+
+def test_only_exact_deleted_item_placeholder_can_be_excluded(anime_record_factory):
+    a, s = linked_subject(
+        anime_record_factory,
+        "anime-2281",
+        "暗部共生少女",
+        "とある暗部の少女共棲〈アイテム〉",
+        537738,
+        "とある暗部の少女共棲",
+        "2026-10-09",
+        11,
+    )
+    entries = [episode(i, "2026-10-09", subject_id=s["id"]) for i in range(1, 11)]
+    entries.append(episode(11, "2026-12-25", subject_id=s["id"]))
+    removed = episode(12, "2099", subject_id=s["id"], id=1738570, name="待删除")
+    info = parse_episode_metadata(a, s, [*entries, removed], NOW)
+    assert (info.aired_episodes, info.total_episodes, info.episode_count_status) == (
+        10,
+        11,
+        "planned",
+    )
+    for change in [
+        {"name": "正篇"},
+        {"id": 1738571},
+        {"airdate": "2027-01-01"},
+        {"sort": 13},
+    ]:
+        assert (
+            parse_episode_metadata(
+                a, s, [*entries, {**removed, **change}], NOW
+            ).fetch_state
+            == "conflict"
+        )
+    assert parse_episode_metadata(a, s, [*entries, removed], NOW).fetch_state == "ok"
+
+
+@pytest.mark.parametrize(
+    ("card", "title", "original", "sid", "name", "first"),
+    [
+        (
+            "anime-2399",
+            "Everyday Host 新作系列",
+            "えぶりでいホスト 新シリーズ",
+            611890,
+            "えぶりでいホスト Season2",
+            "2027-01-13",
+        ),
+        (
+            "anime-1922",
+            "Let's Play 充滿挑戰的人生",
+            "Let’s Play クエストだらけのマイライフ",
+            460183,
+            "Let's Play クエストだらけのマイライフ",
+            "2025-10-01",
+        ),
+        (
+            "anime-660",
+            "ETERNITY ～深夜的濡戀頻道♡～",
+            "エタニティ ～深夜の濡恋ちゃんねる♥～",
+            316106,
+            "エタニティ ～深夜の濡恋ちゃんねる♡～",
+            "2020-10-04",
+        ),
+    ],
+)
+def test_new_bindings_require_exact_card_and_first_air_date(
+    anime_record_factory, card, title, original, sid, name, first
+):
+    a, s = linked_subject(anime_record_factory, card, title, original, sid, name, first)
+    info = parse_episode_metadata(a, s, [], NOW)
+    if sid == 611890:
+        assert info.aired_episodes == 0 and info.total_episodes is None
+    with pytest.raises(MetadataUnavailable):
+        parse_episode_metadata(a, {**s, "date": "2025-04-01"}, [], NOW)
+    with pytest.raises(MetadataUnavailable):
+        parse_episode_metadata(
+            a.model_copy(update={"bangumi_id": "anime-99"}), s, [], NOW
+        )
