@@ -23,8 +23,8 @@
           "https://bgm.tv/subject/624923",
           "https://bgm.tv/subject/624923/ep"
         ],
-        "checked_at": "2026-12-20T04:10:08.466963+08:00",
-        "attempted_at": "2026-12-20T04:10:08.466963+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -52,8 +52,8 @@
           "https://bgm.tv/subject/634587",
           "https://bgm.tv/subject/634587/ep"
         ],
-        "checked_at": "2026-12-20T04:10:08.466963+08:00",
-        "attempted_at": "2026-12-20T04:10:08.466963+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -117,9 +117,9 @@
           "https://bgm.tv/subject/511936",
           "https://bgm.tv/subject/511936/ep"
         ],
-        "checked_at": "2026-12-20T04:10:08.466963+08:00",
-        "attempted_at": "2026-12-20T04:10:08.466963+08:00",
-        "end_date": null,
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
+        "end_date": "2026-12-21",
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
       }
@@ -204,8 +204,8 @@
           "https://bgm.tv/subject/624085",
           "https://bgm.tv/subject/624085/ep"
         ],
-        "checked_at": "2026-12-20T04:10:08.466963+08:00",
-        "attempted_at": "2026-12-20T04:10:08.466963+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -337,8 +337,8 @@
           "https://bgm.tv/subject/541538",
           "https://bgm.tv/subject/541538/ep"
         ],
-        "checked_at": "2026-12-20T04:10:08.466963+08:00",
-        "attempted_at": "2026-12-20T04:10:08.466963+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -591,8 +591,8 @@
           "https://bgm.tv/subject/502123",
           "https://bgm.tv/subject/502123/ep"
         ],
-        "checked_at": "2026-12-20T04:10:08.466963+08:00",
-        "attempted_at": "2026-12-20T04:10:08.466963+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1397,7 +1397,7 @@
       },
       "episodes": {
         "total_episodes": 13,
-        "aired_episodes": 11,
+        "aired_episodes": 12,
         "airing_status": "airing",
         "episode_count_status": "planned",
         "fetch_state": "ok",
@@ -1405,8 +1405,8 @@
           "https://bgm.tv/subject/567896",
           "https://bgm.tv/subject/567896/ep"
         ],
-        "checked_at": "2026-12-19T05:01:20.080976+08:00",
-        "attempted_at": "2026-12-19T05:01:20.080976+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1441,8 +1441,8 @@
           "https://bgm.tv/subject/701565",
           "https://bgm.tv/subject/701565/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1468,18 +1468,18 @@
         "anilist": 209562
       },
       "episodes": {
-        "total_episodes": null,
-        "aired_episodes": 11,
-        "airing_status": "airing",
-        "episode_count_status": "unknown",
+        "total_episodes": 12,
+        "aired_episodes": 12,
+        "airing_status": "finished",
+        "episode_count_status": "confirmed",
         "fetch_state": "ok",
         "source_urls": [
           "https://bgm.tv/subject/636512",
           "https://bgm.tv/subject/636512/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
-        "end_date": null,
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
+        "end_date": "2026-12-19",
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
       }
@@ -1498,7 +1498,7 @@
       },
       "episodes": {
         "total_episodes": 12,
-        "aired_episodes": 10,
+        "aired_episodes": 11,
         "airing_status": "airing",
         "episode_count_status": "planned",
         "fetch_state": "ok",
@@ -1506,8 +1506,8 @@
           "https://bgm.tv/subject/586255",
           "https://bgm.tv/subject/586255/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1527,7 +1527,7 @@
       },
       "episodes": {
         "total_episodes": 12,
-        "aired_episodes": 10,
+        "aired_episodes": 11,
         "airing_status": "airing",
         "episode_count_status": "planned",
         "fetch_state": "ok",
@@ -1535,8 +1535,8 @@
           "https://bgm.tv/subject/613256",
           "https://bgm.tv/subject/613256/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1563,7 +1563,7 @@
       },
       "episodes": {
         "total_episodes": 13,
-        "aired_episodes": 11,
+        "aired_episodes": 12,
         "airing_status": "airing",
         "episode_count_status": "planned",
         "fetch_state": "ok",
@@ -1571,8 +1571,8 @@
           "https://bgm.tv/subject/456078",
           "https://bgm.tv/subject/456078/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1592,7 +1592,7 @@
       },
       "episodes": {
         "total_episodes": 12,
-        "aired_episodes": 10,
+        "aired_episodes": 11,
         "airing_status": "airing",
         "episode_count_status": "planned",
         "fetch_state": "ok",
@@ -1600,8 +1600,8 @@
           "https://bgm.tv/subject/554779",
           "https://bgm.tv/subject/554779/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1620,18 +1620,18 @@
         "anilist": 209872
       },
       "episodes": {
-        "total_episodes": null,
-        "aired_episodes": 11,
-        "airing_status": "airing",
-        "episode_count_status": "unknown",
+        "total_episodes": 12,
+        "aired_episodes": 12,
+        "airing_status": "finished",
+        "episode_count_status": "confirmed",
         "fetch_state": "ok",
         "source_urls": [
           "https://bgm.tv/subject/637802",
           "https://bgm.tv/subject/637802/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
-        "end_date": null,
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
+        "end_date": "2026-12-19",
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
       },
@@ -1657,16 +1657,16 @@
       },
       "episodes": {
         "total_episodes": 12,
-        "aired_episodes": 11,
-        "airing_status": "airing",
+        "aired_episodes": 12,
+        "airing_status": "unknown",
         "episode_count_status": "planned",
         "fetch_state": "ok",
         "source_urls": [
           "https://bgm.tv/subject/606716",
           "https://bgm.tv/subject/606716/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1686,17 +1686,17 @@
       },
       "episodes": {
         "total_episodes": 10,
-        "aired_episodes": 9,
-        "airing_status": "airing",
-        "episode_count_status": "planned",
+        "aired_episodes": 10,
+        "airing_status": "finished",
+        "episode_count_status": "confirmed",
         "fetch_state": "ok",
         "source_urls": [
           "https://bgm.tv/subject/559080",
           "https://bgm.tv/subject/559080/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
-        "end_date": null,
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
+        "end_date": "2026-12-19",
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
       },
@@ -1725,15 +1725,15 @@
         "aired_episodes": 11,
         "airing_status": "airing",
         "episode_count_status": "unknown",
-        "fetch_state": "ok",
+        "fetch_state": "stale",
         "source_urls": [
           "https://bgm.tv/subject/638081",
           "https://bgm.tv/subject/638081/ep"
         ],
         "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
-        "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
+        "note": "來源資料不完整，保留上次確認資料。",
         "source_kind": "bangumi_api"
       },
       "story_source": {
@@ -1758,7 +1758,7 @@
       },
       "episodes": {
         "total_episodes": null,
-        "aired_episodes": 11,
+        "aired_episodes": 12,
         "airing_status": "airing",
         "episode_count_status": "unknown",
         "fetch_state": "ok",
@@ -1766,8 +1766,8 @@
           "https://bgm.tv/subject/646586",
           "https://bgm.tv/subject/646586/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1794,7 +1794,7 @@
       },
       "episodes": {
         "total_episodes": 12,
-        "aired_episodes": 10,
+        "aired_episodes": 11,
         "airing_status": "airing",
         "episode_count_status": "planned",
         "fetch_state": "ok",
@@ -1802,8 +1802,8 @@
           "https://bgm.tv/subject/548156",
           "https://bgm.tv/subject/548156/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1829,18 +1829,18 @@
         "anilist": 191788
       },
       "episodes": {
-        "total_episodes": null,
-        "aired_episodes": 11,
-        "airing_status": "airing",
-        "episode_count_status": "unknown",
+        "total_episodes": 12,
+        "aired_episodes": 12,
+        "airing_status": "finished",
+        "episode_count_status": "confirmed",
         "fetch_state": "ok",
         "source_urls": [
           "https://bgm.tv/subject/555605",
           "https://bgm.tv/subject/555605/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
-        "end_date": null,
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
+        "end_date": "2026-12-20",
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
       },
@@ -1866,7 +1866,7 @@
       },
       "episodes": {
         "total_episodes": null,
-        "aired_episodes": 10,
+        "aired_episodes": 11,
         "airing_status": "airing",
         "episode_count_status": "unknown",
         "fetch_state": "ok",
@@ -1874,8 +1874,8 @@
           "https://bgm.tv/subject/664389",
           "https://bgm.tv/subject/664389/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1895,7 +1895,7 @@
       },
       "episodes": {
         "total_episodes": 12,
-        "aired_episodes": 10,
+        "aired_episodes": 11,
         "airing_status": "airing",
         "episode_count_status": "planned",
         "fetch_state": "ok",
@@ -1903,8 +1903,8 @@
           "https://bgm.tv/subject/664395",
           "https://bgm.tv/subject/664395/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1924,7 +1924,7 @@
       },
       "episodes": {
         "total_episodes": 13,
-        "aired_episodes": 11,
+        "aired_episodes": 12,
         "airing_status": "airing",
         "episode_count_status": "planned",
         "fetch_state": "ok",
@@ -1932,8 +1932,8 @@
           "https://bgm.tv/subject/536270",
           "https://bgm.tv/subject/536270/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1953,16 +1953,16 @@
       },
       "episodes": {
         "total_episodes": null,
-        "aired_episodes": 11,
-        "airing_status": "airing",
+        "aired_episodes": 12,
+        "airing_status": "unknown",
         "episode_count_status": "unknown",
         "fetch_state": "ok",
         "source_urls": [
           "https://bgm.tv/subject/605533",
           "https://bgm.tv/subject/605533/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1982,16 +1982,16 @@
       },
       "episodes": {
         "total_episodes": 12,
-        "aired_episodes": 11,
-        "airing_status": "airing",
+        "aired_episodes": 12,
+        "airing_status": "unknown",
         "episode_count_status": "planned",
         "fetch_state": "ok",
         "source_urls": [
           "https://bgm.tv/subject/634210",
           "https://bgm.tv/subject/634210/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -2017,18 +2017,18 @@
         "anilist": 209499
       },
       "episodes": {
-        "total_episodes": null,
-        "aired_episodes": 11,
-        "airing_status": "airing",
-        "episode_count_status": "unknown",
+        "total_episodes": 12,
+        "aired_episodes": 12,
+        "airing_status": "finished",
+        "episode_count_status": "confirmed",
         "fetch_state": "ok",
         "source_urls": [
           "https://bgm.tv/subject/636023",
           "https://bgm.tv/subject/636023/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
-        "end_date": null,
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
+        "end_date": "2026-12-20",
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
       }
@@ -2047,7 +2047,7 @@
       },
       "episodes": {
         "total_episodes": null,
-        "aired_episodes": 10,
+        "aired_episodes": 11,
         "airing_status": "airing",
         "episode_count_status": "unknown",
         "fetch_state": "ok",
@@ -2055,8 +2055,8 @@
           "https://bgm.tv/subject/623249",
           "https://bgm.tv/subject/623249/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -2076,7 +2076,7 @@
       },
       "episodes": {
         "total_episodes": null,
-        "aired_episodes": 10,
+        "aired_episodes": 11,
         "airing_status": "airing",
         "episode_count_status": "unknown",
         "fetch_state": "ok",
@@ -2084,8 +2084,8 @@
           "https://bgm.tv/subject/621073",
           "https://bgm.tv/subject/621073/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -2105,16 +2105,16 @@
       },
       "episodes": {
         "total_episodes": 12,
-        "aired_episodes": 11,
-        "airing_status": "airing",
+        "aired_episodes": 12,
+        "airing_status": "unknown",
         "episode_count_status": "planned",
         "fetch_state": "ok",
         "source_urls": [
           "https://bgm.tv/subject/596771",
           "https://bgm.tv/subject/596771/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -2134,7 +2134,7 @@
       },
       "episodes": {
         "total_episodes": 13,
-        "aired_episodes": 11,
+        "aired_episodes": 12,
         "airing_status": "airing",
         "episode_count_status": "planned",
         "fetch_state": "ok",
@@ -2142,8 +2142,8 @@
           "https://bgm.tv/subject/589775",
           "https://bgm.tv/subject/589775/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -2178,8 +2178,8 @@
           "https://bgm.tv/subject/530104",
           "https://bgm.tv/subject/530104/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -2206,7 +2206,7 @@
       },
       "episodes": {
         "total_episodes": null,
-        "aired_episodes": 11,
+        "aired_episodes": 12,
         "airing_status": "airing",
         "episode_count_status": "unknown",
         "fetch_state": "ok",
@@ -2214,10 +2214,10 @@
           "https://bgm.tv/subject/636058",
           "https://bgm.tv/subject/636058/ep"
         ],
-        "checked_at": "2026-12-19T17:01:36.182677+08:00",
-        "attempted_at": "2026-12-19T17:01:36.182677+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
-        "note": "已逐集核對至下一集的首播日，當日及未來集目不計入。後續僅填年份的占位資料不推算總集數。",
+        "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
       },
       "story_source": {
@@ -2250,8 +2250,8 @@
           "https://bgm.tv/subject/698032",
           "https://bgm.tv/subject/698032/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -2278,16 +2278,16 @@
       },
       "episodes": {
         "total_episodes": 12,
-        "aired_episodes": 11,
-        "airing_status": "airing",
+        "aired_episodes": 12,
+        "airing_status": "unknown",
         "episode_count_status": "planned",
         "fetch_state": "ok",
         "source_urls": [
           "https://bgm.tv/subject/647220",
           "https://bgm.tv/subject/647220/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -2322,8 +2322,8 @@
           "https://bgm.tv/subject/656083",
           "https://bgm.tv/subject/656083/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -2343,16 +2343,16 @@
       },
       "episodes": {
         "total_episodes": 12,
-        "aired_episodes": 11,
-        "airing_status": "airing",
+        "aired_episodes": 12,
+        "airing_status": "unknown",
         "episode_count_status": "planned",
         "fetch_state": "ok",
         "source_urls": [
           "https://bgm.tv/subject/630160",
           "https://bgm.tv/subject/630160/ep"
         ],
-        "checked_at": "2026-12-19T16:56:00.492994+08:00",
-        "attempted_at": "2026-12-19T16:56:00.492994+08:00",
+        "checked_at": "2026-12-21T04:31:14.026119+08:00",
+        "attempted_at": "2026-12-21T04:31:14.026119+08:00",
         "end_date": null,
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -2366,7 +2366,7 @@
       }
     }
   ],
-  "generated_at": "2026-12-20T04:10:08.466963+08:00",
+  "generated_at": "2026-12-21T04:31:14.026119+08:00",
   "source_url": "https://acgsecrets.hk/bangumi/202610/",
   "quality": {
     "source_count": 73,
