@@ -465,11 +465,11 @@
           "https://bgm.tv/subject/492722",
           "https://bgm.tv/subject/492722/ep"
         ],
-        "checked_at": "2026-10-13T21:00:04.871630+08:00",
-        "attempted_at": "2026-10-13T21:00:04.871630+08:00",
+        "checked_at": "2026-12-22T07:30:17.415931+08:00",
+        "attempted_at": "2026-12-22T07:30:17.415931+08:00",
         "end_date": "2025-12-17",
-        "note": "Bangumi 頁面備援（bangumi.tv）；依日本首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
-        "source_kind": "bangumi_html"
+        "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
+        "source_kind": "bangumi_api"
       }
     },
     {
@@ -704,8 +704,8 @@
           "https://bgm.tv/subject/566600",
           "https://bgm.tv/subject/566600/ep"
         ],
-        "checked_at": "2026-11-22T06:06:15.374572+08:00",
-        "attempted_at": "2026-11-22T06:06:15.374572+08:00",
+        "checked_at": "2026-12-22T07:30:17.415931+08:00",
+        "attempted_at": "2026-12-22T07:30:17.415931+08:00",
         "end_date": "2025-12-18",
         "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
         "source_kind": "bangumi_api"
@@ -1153,11 +1153,11 @@
           "https://bgm.tv/subject/544104",
           "https://bgm.tv/subject/544104/ep"
         ],
-        "checked_at": "2026-10-13T21:00:04.871630+08:00",
-        "attempted_at": "2026-10-13T21:00:04.871630+08:00",
+        "checked_at": "2026-12-22T07:30:17.415931+08:00",
+        "attempted_at": "2026-12-22T07:30:17.415931+08:00",
         "end_date": "2025-12-20",
-        "note": "Bangumi 頁面備援（bangumi.tv）；依日本首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
-        "source_kind": "bangumi_html"
+        "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
+        "source_kind": "bangumi_api"
       }
     },
     {
@@ -1182,11 +1182,11 @@
           "https://bgm.tv/subject/486311",
           "https://bgm.tv/subject/486311/ep"
         ],
-        "checked_at": "2026-10-13T21:00:04.871630+08:00",
-        "attempted_at": "2026-10-13T21:00:04.871630+08:00",
+        "checked_at": "2026-12-22T07:30:17.415931+08:00",
+        "attempted_at": "2026-12-22T07:30:17.415931+08:00",
         "end_date": "2025-12-27",
-        "note": "Bangumi 頁面備援（bangumi.tv）；依日本首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
-        "source_kind": "bangumi_html"
+        "note": "依已連結條目的首播日期核對正篇；當日集目暫不計入，不代表平台上架進度。",
+        "source_kind": "bangumi_api"
       }
     },
     {
@@ -1887,7 +1887,7 @@
       }
     }
   ],
-  "generated_at": "2026-12-21T04:31:14.026119+08:00",
+  "generated_at": "2026-12-22T07:30:17.415931+08:00",
   "source_url": "https://acgsecrets.hk/bangumi/202510/",
   "quality": {
     "source_count": 63,
