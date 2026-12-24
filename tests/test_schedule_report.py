@@ -37,7 +37,8 @@ def test_previous_monday():
         local("2026-12-14T00:00:00")
 
 
-def test_attempts_and_skipped_stages(tmp_path, capsys):
+@pytest.mark.parametrize("fields", [{"steps": []}, {"steps": None}, {}])
+def test_attempts_and_skipped_stages(tmp_path, capsys, fields):
     run = dict(
         id=10,
         run_number=403,
@@ -78,7 +79,7 @@ def test_attempts_and_skipped_stages(tmp_path, capsys):
             run_attempt=1,
             name="publish-data-pr",
             conclusion="skipped",
-            steps=[],
+            **fields,
         ),
     ]
     (tmp_path / "10.json").write_text(json.dumps({"jobs": jobs}))
@@ -89,3 +90,72 @@ def test_attempts_and_skipped_stages(tmp_path, capsys):
     assert first["gate"] == "failure/6"
     assert first["crawl_build"] == first["publish"] == "skipped"
     assert retry["first_job_after_creation_s"] == retry["gate"] == missing["gate"] == ""
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        {},
+        {"jobs": None},
+        {"jobs": []},
+        {
+            "jobs": [
+                {
+                    "run_id": 10,
+                    "run_attempt": 1,
+                    "name": "publish-data-pr",
+                    "conclusion": "skipped",
+                }
+            ]
+        },
+    ],
+)
+def test_absent_results_and_wrong_attempt(tmp_path, capsys, data):
+    run = dict(
+        id=10,
+        run_number=1,
+        run_attempt=2,
+        path="crawler.yml",
+        event="schedule",
+        head_branch="main",
+        created_at="2026-12-23T21:52:01Z",
+    )
+    (tmp_path / "runs.json").write_text(
+        json.dumps(
+            {
+                "workflow_runs": [
+                    run,
+                    {},
+                    dict(run, id=11, status="queued", conclusion=None),
+                ]
+            }
+        )
+    )
+    (tmp_path / "runs-empty.json").write_text('{"workflow_runs":null}')
+    (tmp_path / "10.json").write_text(json.dumps(data))
+    main(tmp_path)
+    row, queued = csv.DictReader(capsys.readouterr().out.splitlines())
+    assert row["result"] == "unknown" and queued["result"] == "pending"
+    assert row["publish"] == row["first_job_after_creation_s"] == ""
+    (tmp_path / "10-2.json").write_text(
+        json.dumps(
+            {
+                "jobs": [
+                    dict(
+                        run_id=10,
+                        run_attempt=2,
+                        steps=[{"name": "Run pre-crawl quality gate"}],
+                    ),
+                    dict(
+                        run_id=10,
+                        run_attempt=2,
+                        name="publish-data-pr",
+                        conclusion="skipped",
+                    ),
+                ]
+            }
+        )
+    )
+    main(tmp_path)
+    row = next(csv.DictReader(capsys.readouterr().out.splitlines()))
+    assert row["gate"] == "unknown" and row["publish"] == "skipped"

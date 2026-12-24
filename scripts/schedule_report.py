@@ -45,21 +45,67 @@ def seconds(start, end):
 def stage(item):
     if item is None:
         return ""
-    result = item["conclusion"] or "pending"
+    result = outcome(item)
     if result != "skipped" and item.get("started_at") and item.get("completed_at"):
         return f"{result}/{seconds(local(item['started_at']), local(item['completed_at']))}"
     return result
 
 
+def outcome(item):
+    if item.get("conclusion"):
+        return item["conclusion"]
+    return (
+        "pending"
+        if item.get("status") in {"queued", "in_progress", "waiting", "pending"}
+        else "unknown"
+    )
+
+
+def records(path, key):
+    if not path.is_file():
+        return []
+    return json.loads(path.read_text(encoding="utf-8")).get(key) or []
+
+
+def jobs_for(directory, run_id, attempt):
+    path = directory / f"{run_id}-{attempt}.json"
+    if not path.exists():
+        path = directory / f"{run_id}.json"
+    return [
+        j
+        for j in records(path, "jobs")
+        if j.get("run_id") == run_id and j.get("run_attempt") == attempt
+    ]
+
+
+def steps_for(jobs):
+    steps = {
+        s.get("name"): s
+        for j in jobs
+        if j.get("conclusion") != "skipped"
+        for s in (j.get("steps") or [])
+    }
+    if any(
+        j.get("name") == "publish-data-pr" and j.get("conclusion") == "skipped"
+        for j in jobs
+    ):
+        steps[STEPS["publish"]] = {"conclusion": "skipped"}
+    return steps
+
+
 def rows(directory):
     seen = set()
     for file in sorted(directory.glob("runs*.json")):
-        for run in json.loads(file.read_text(encoding="utf-8"))["workflow_runs"]:
-            name = Path(run["path"]).stem
+        for run in records(file, "workflow_runs"):
+            name = Path(run.get("path") or "").stem
             if (
-                run["head_branch"] != "main"
-                or run["event"] != "schedule"
+                run.get("head_branch") != "main"
+                or run.get("event") != "schedule"
                 or name not in SLOTS
+                or not all(
+                    run.get(k)
+                    for k in ("id", "run_number", "run_attempt", "created_at")
+                )
             ):
                 continue
             key = (int(run["id"]), int(run["run_attempt"]))
@@ -68,28 +114,16 @@ def rows(directory):
             seen.add(key)
             created = local(run["created_at"])
             slot = previous_slot(name, created)
-            jobs_file = directory / f"{key[0]}.json"
-            jobs = []
-            if jobs_file.exists():
-                jobs = [
-                    job
-                    for job in json.loads(jobs_file.read_text(encoding="utf-8"))["jobs"]
-                    if (job["run_id"], job["run_attempt"]) == key
-                ]
+            jobs = jobs_for(directory, *key)
             first = min(
                 (
                     local(j["started_at"])
                     for j in jobs
-                    if j.get("started_at") and j["conclusion"] != "skipped"
+                    if j.get("started_at") and j.get("conclusion") != "skipped"
                 ),
                 default=None,
             )
-            steps = {s["name"]: s for j in jobs for s in j["steps"]}
-            if any(
-                j["name"] == "publish-data-pr" and j["conclusion"] == "skipped"
-                for j in jobs
-            ):
-                steps.setdefault(STEPS["publish"], {"conclusion": "skipped"})
+            steps = steps_for(jobs)
             yield [
                 name,
                 int(run["run_number"]),
@@ -101,7 +135,7 @@ def rows(directory):
                 if run.get("run_started_at")
                 else "",
                 seconds(created, first) if first and key[1] == 1 else "",
-                run["conclusion"] or "pending",
+                outcome(run),
                 *(
                     stage(steps.get(STEPS[k]))
                     for k in ("gate", "crawl_build", "publish")

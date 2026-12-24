@@ -49,3 +49,23 @@ python scripts/schedule_report.py "$d" > "$d/report.csv"
 ```
 
 只讀 runs*.json 的 main schedule。空白表示缺證或不適用，skipped 表示明確跳過。重跑不以原始建立時間估算 runner 等待。先看 gate 和 crawl_build，再看 publish、PR 與驗收，避免把通知成功當成資料成功。輸入只涵蓋所取頁面，查缺漏須補查其他頁與各次 attempt。
+
+## 逐次重跑與資料新鮮度
+
+只讀已保存的 metadata，以下步驟不呼叫 GitHub。每份 runs*.json 內須有 workflow_runs 陣列。每次重跑需另存對應 run 紀錄及 `RUNID-ATTEMPT.json`（例如 `51446677954-1.json`，內含 jobs 陣列）。僅在該檔不存在時讀 `RUNID.json`。兩種格式都核對 run_id 及 run_attempt。只有最新 attempt 的資料時，無法還原先前的結果。無法識別的 run 不列入，缺少結論且沒有進行中狀態標為 unknown。jobs 或 steps 缺漏不推定成功；明確跳過的 publish-data-pr 即使沒有 steps 仍記 skipped。
+
+審查包的 metadata/ 含去識別化的排程、PR CI 與 main push 驗收紀錄。從 repo 根目錄執行，將 d 指到解壓目錄中的 metadata。使用同一快照已核對的 releases.csv，更新資料時需依上文重新對應 PR 及 SHA。只有排程回應無法證明正式站已更新。
+
+```bash
+d=/path/to/metadata
+python scripts/schedule_report.py "$d" > /tmp/schedule-runs.csv
+python -m scripts.schedule_health "$d" /tmp/schedule-runs.csv docs/schedule/releases.csv \
+  --as-of 2026-12-24T09:30:00+08:00 --budget-hours 24
+```
+
+as-of 必須帶時區，請使用快照完成時刻或之後的評估時間。此工具不重建過往某一秒的執行狀態。24 小時僅為示例，正整數時限內（含等於）為 fresh，超過為 stale，缺少有效完成時間為 unknown。只描述輸入範圍內最後一次成功的證據，快照之外的站況及內容正確性未知。
+
+- latest_scheduled 依爬蟲 run number、attempt 取最新，result 是整個 workflow 結果。last_failure 只辨識已記錄的失敗階段，無法由 metadata 診斷 CVE。快照中的 #403 為 gate，實際原因見上方日誌查核。null 表示樣本內無紀錄。
+- crawl_build 取成功爬取含建置步驟的 completed_at。合併另列 latest_merge。無變更、通知成功及整個 workflow 成功都不會自行刷新正式站時間。
+- production 需有通過 quality 的發布對照、同一 merge SHA 的 main push 驗收、成功的 verify job、依序通過逐檔及瀏覽器檢查。以瀏覽器步驟完成時計算。若最新合併仍 unconfirmed，過往驗收僅代表舊版。即使重新驗收舊資料，仍須獨立檢查爬取時間。
+- 本快照最後成功爬取為 #401 的 12/22 07:34:01，正式驗收為 07:39:41。按示例時限兩者均已過時。
